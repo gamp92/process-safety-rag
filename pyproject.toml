@@ -1,12 +1,12 @@
 [project]
 name = "process-safety-rag"
 version = "0.1.0"
-description = "Add your description here"
+description = "RAG assistant over public US Chemical Safety Board investigation reports"
 readme = "README.md"
 authors = [
-    { name = "Gabriel Paez", email = "gabrielpaezm@gmail.com" }
+    { name = "Gabriel Paez"}
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.13"
 dependencies = []
 
 [project.scripts]
