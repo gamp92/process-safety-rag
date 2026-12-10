@@ -1,0 +1,13 @@
+# Virtual environment
+.venv/
+
+# Secrets
+.env
+
+# Python caches
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Downloaded PDFs: hundreds of MB, kept out of git on purpose
+data/raw/
