@@ -7,7 +7,9 @@ authors = [
     { name = "Gabriel Paez"}
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "anthropic>=2.20.0",
+]
 
 [project.scripts]
 process-safety-rag = "process_safety_rag:main"
@@ -20,4 +22,9 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: tests that call the real API and cost money",
 ]
