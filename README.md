@@ -16,9 +16,11 @@ Requirements: [uv](https://docs.astral.sh/uv/) and an Anthropic API key.
 git clone https://github.com/gamp92/process-safety-rag.git
 cd process-safety-rag
 uv sync
-echo "ANTHROPIC_API_KEY=your-key-here" > .env
+cp .env.example .env
 uv run pytest -m "not integration"
 ```
+
+After copying, open `.env` and put your own key after `ANTHROPIC_API_KEY=`. `.env` is ignored by git; never commit it.
 
 Tests marked `integration` call the real API and cost money. Run them on purpose with:
 

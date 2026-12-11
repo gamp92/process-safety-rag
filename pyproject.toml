@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "RAG assistant over public US Chemical Safety Board investigation reports"
 readme = "README.md"
 authors = [
-    { name = "Gabriel Paez"}
+    { name = "Gabriel Paez" }
 ]
 requires-python = ">=3.13"
 dependencies = [
