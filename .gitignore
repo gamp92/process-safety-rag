@@ -16,3 +16,6 @@ data/raw/
 
 # Generated chunks: rebuilt from the PDFs with `psr ingest`
 data/processed/
+
+# Local brief outputs; curated examples live in docs/examples/
+briefs/
