@@ -59,3 +59,50 @@ def test_extract_pages_skips_a_damaged_page(monkeypatch, tmp_path):
 
     monkeypatch.setattr(ingest_module, "PdfReader", FakeReader)
     assert ingest_module.extract_pages(tmp_path / "x.pdf") == ["first", "", "third"]
+
+
+def test_ingest_skips_an_unreadable_pdf_and_keeps_going(tmp_path, monkeypatch):
+    from pypdf.errors import PdfReadError
+
+    from process_safety_rag import ingest as ingest_module
+
+    monkeypatch.chdir(tmp_path)
+    good = Report(
+        "good", "Good", "", "2020-01-01", "", "", "", "https://www.csb.gov/g.pdf"
+    )
+    bad = Report(
+        "bad", "Bad", "", "2020-01-01", "", "", "", "https://www.csb.gov/b.pdf"
+    )
+    for report in (bad, good):
+        report.pdf_path.parent.mkdir(parents=True, exist_ok=True)
+        report.pdf_path.write_bytes(b"%PDF")
+
+    def fake_extract(path):
+        if path.name == "bad.pdf":
+            raise PdfReadError("EOF marker not found")
+        return [" ".join(["relief valve"] * 50)]
+
+    monkeypatch.setattr(ingest_module, "extract_pages", fake_extract)
+    out = tmp_path / "chunks.jsonl"
+    total, skipped = ingest([bad, good], out)
+    assert skipped == ["bad"]
+    assert total > 0 and out.exists()
+    assert not out.with_suffix(".part").exists()
+
+
+def test_ingest_crash_keeps_the_previous_index(tmp_path, monkeypatch):
+    from process_safety_rag import ingest as ingest_module
+
+    monkeypatch.chdir(tmp_path)
+    REPORT.pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.pdf_path.write_bytes(b"%PDF")
+    out = tmp_path / "chunks.jsonl"
+    out.write_text("previous index\n", encoding="utf-8")
+
+    def crash(path):
+        raise RuntimeError("unexpected bug")
+
+    monkeypatch.setattr(ingest_module, "extract_pages", crash)
+    with pytest.raises(RuntimeError):
+        ingest([REPORT], out)
+    assert out.read_text(encoding="utf-8") == "previous index\n"

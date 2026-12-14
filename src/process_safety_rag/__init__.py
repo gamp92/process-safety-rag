@@ -32,13 +32,14 @@ def main(argv: list[str] | None = None) -> None:
         from process_safety_rag.ingest import ingest
 
         reports = load_catalog()
-        total, missing = ingest(reports)
+        total, skipped = ingest(reports)
         print(
-            f"wrote {total} chunks from {len(reports) - len(missing)} of {len(reports)} reports"
+            f"wrote {total} chunks from {len(reports) - len(skipped)} of {len(reports)} reports"
         )
-        if missing:
+        if skipped:
             print(
-                f"WARNING: {len(missing)} PDFs not downloaded, run `psr download` first"
+                f"WARNING: {len(skipped)} reports skipped (missing or unreadable PDF): "
+                + ", ".join(skipped)
             )
     elif args.command == "brief":
         from process_safety_rag.brief import generate_brief, to_markdown

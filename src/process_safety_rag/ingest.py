@@ -95,23 +95,35 @@ def ingest(
 ) -> tuple[int, list[str]]:
     """Chunk every downloaded report into a JSONL file.
 
-    Returns the chunk count and the ids of reports skipped because their PDF
-    is missing, so a partial corpus is visible instead of silent.
+    Returns the chunk count and the ids of reports skipped (PDF missing or
+    unreadable), so a partial corpus is visible instead of silent.
+
+    The file is written under a temporary name and only replaces the old one
+    at the end: a crash halfway never leaves a half-built index that `brief`
+    would use without warning.
     """
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = out_path.with_suffix(".part")
     total = 0
-    missing = []
-    with out_path.open("w", encoding="utf-8") as f:
+    skipped = []
+    with tmp_path.open("w", encoding="utf-8") as f:
         for report in reports:
             if not report.pdf_path.exists():
-                missing.append(report.report_id)
+                skipped.append(report.report_id)
                 continue
-            chunks = chunk_report(report, extract_pages(report.pdf_path))
+            try:
+                pages = extract_pages(report.pdf_path)
+            except (PyPdfError, OSError) as e:
+                print(f"{report.report_id}: unreadable PDF, skipped ({e})")
+                skipped.append(report.report_id)
+                continue
+            chunks = chunk_report(report, pages)
             for chunk in chunks:
                 f.write(json.dumps(asdict(chunk), ensure_ascii=False) + "\n")
             total += len(chunks)
             print(f"{report.report_id}: {len(chunks)} chunks")
-    return total, missing
+    tmp_path.replace(out_path)
+    return total, skipped
 
 
 def load_chunks(path: Path = CHUNKS_PATH) -> list[Chunk]:
