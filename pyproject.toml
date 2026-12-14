@@ -9,10 +9,11 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "anthropic>=2.20.0",
+    "pypdf>=7.3.1",
 ]
 
 [project.scripts]
-process-safety-rag = "process_safety_rag:main"
+psr = "process_safety_rag:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]

@@ -13,3 +13,6 @@ __pycache__/
 
 # Downloaded PDFs: hundreds of MB, kept out of git on purpose
 data/raw/
+
+# Generated chunks: rebuilt from the PDFs with `psr ingest`
+data/processed/

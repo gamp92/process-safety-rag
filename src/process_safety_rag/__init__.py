@@ -1,2 +1,46 @@
-def main() -> None:
-    print("Hello from process-safety-rag!")
+"""Command line: `psr download`, `psr ingest`, `psr brief "..."`."""
+
+import argparse
+from pathlib import Path
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="psr", description="Pre-HAZOP Incident Brief")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser(
+        "download", help="download the report PDFs listed in data/reports.csv"
+    )
+    sub.add_parser("ingest", help="chunk the downloaded PDFs into data/processed/")
+    brief = sub.add_parser("brief", help="write a brief for a unit or change")
+    brief.add_argument("description", help="the unit, equipment or change under review")
+    brief.add_argument(
+        "--out", type=Path, help="also save the brief to this Markdown file"
+    )
+    args = parser.parse_args(argv)
+
+    # Imports inside each branch: `psr download` should not need pypdf or the API key.
+    from process_safety_rag.catalog import load_catalog
+
+    if args.command == "download":
+        from process_safety_rag.download import download_all
+
+        failed = download_all(load_catalog())
+        print(
+            f"done, {len(failed)} failed" + (f": {', '.join(failed)}" if failed else "")
+        )
+    elif args.command == "ingest":
+        from process_safety_rag.ingest import ingest
+
+        print(f"wrote {ingest(load_catalog())} chunks")
+    elif args.command == "brief":
+        from process_safety_rag.brief import generate_brief, to_markdown
+        from process_safety_rag.ingest import load_chunks
+        from process_safety_rag.retrieve import BM25Index
+
+        doc = to_markdown(
+            args.description, generate_brief(args.description, BM25Index(load_chunks()))
+        )
+        print(doc)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(doc, encoding="utf-8")
