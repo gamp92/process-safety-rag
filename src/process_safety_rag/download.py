@@ -5,6 +5,7 @@ User-Agent, and files already on disk are skipped, so re-running is cheap.
 """
 
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -13,6 +14,8 @@ from process_safety_rag.catalog import Report
 USER_AGENT = "process-safety-rag/0.1 (open-source research project)"
 PAUSE_SECONDS = 1.0
 TIMEOUT_SECONDS = 60
+ALLOWED_HOST = "www.csb.gov"
+MAX_BYTES = 200 * 1024 * 1024  # the largest CSB report we use is ~30 MB
 
 
 def download_report(report: Report, dest: Path | None = None) -> bool:
@@ -21,9 +24,16 @@ def download_report(report: Report, dest: Path | None = None) -> bool:
     if dest.exists() and dest.stat().st_size > 0:
         return False
     dest.parent.mkdir(parents=True, exist_ok=True)
+    if urllib.parse.urlsplit(report.pdf_url).hostname != ALLOWED_HOST:
+        raise ValueError(f"{report.report_id}: refusing a URL outside {ALLOWED_HOST}")
     request = urllib.request.Request(report.pdf_url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-        data = response.read()
+        # urlopen follows redirects: check where we ended up, not only where we asked.
+        if urllib.parse.urlsplit(response.geturl()).hostname != ALLOWED_HOST:
+            raise ValueError(f"{report.report_id}: redirected outside {ALLOWED_HOST}")
+        data = response.read(MAX_BYTES + 1)
+    if len(data) > MAX_BYTES:
+        raise ValueError(f"{report.report_id}: larger than {MAX_BYTES} bytes")
     if not data.startswith(b"%PDF"):
         raise ValueError(
             f"{report.report_id}: response is not a PDF ({report.pdf_url})"

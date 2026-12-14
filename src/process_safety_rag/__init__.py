@@ -31,12 +31,24 @@ def main(argv: list[str] | None = None) -> None:
     elif args.command == "ingest":
         from process_safety_rag.ingest import ingest
 
-        print(f"wrote {ingest(load_catalog())} chunks")
+        reports = load_catalog()
+        total, missing = ingest(reports)
+        print(
+            f"wrote {total} chunks from {len(reports) - len(missing)} of {len(reports)} reports"
+        )
+        if missing:
+            print(
+                f"WARNING: {len(missing)} PDFs not downloaded, run `psr download` first"
+            )
     elif args.command == "brief":
         from process_safety_rag.brief import generate_brief, to_markdown
-        from process_safety_rag.ingest import load_chunks
+        from process_safety_rag.ingest import CHUNKS_PATH, load_chunks
         from process_safety_rag.retrieve import BM25Index
 
+        if not CHUNKS_PATH.exists():
+            parser.exit(
+                1, "No chunks yet: run `psr download` and `psr ingest` first.\n"
+            )
         doc = to_markdown(
             args.description, generate_brief(args.description, BM25Index(load_chunks()))
         )

@@ -77,21 +77,28 @@ def chunk_report(report: Report, pages: list[str]) -> list[Chunk]:
     return chunks
 
 
-def ingest(reports: list[Report], out_path: Path = CHUNKS_PATH) -> int:
-    """Chunk every downloaded report into a JSONL file. Returns the chunk count."""
+def ingest(
+    reports: list[Report], out_path: Path = CHUNKS_PATH
+) -> tuple[int, list[str]]:
+    """Chunk every downloaded report into a JSONL file.
+
+    Returns the chunk count and the ids of reports skipped because their PDF
+    is missing, so a partial corpus is visible instead of silent.
+    """
     out_path.parent.mkdir(parents=True, exist_ok=True)
     total = 0
+    missing = []
     with out_path.open("w", encoding="utf-8") as f:
         for report in reports:
             if not report.pdf_path.exists():
-                print(f"skip {report.report_id}: PDF not downloaded")
+                missing.append(report.report_id)
                 continue
             chunks = chunk_report(report, extract_pages(report.pdf_path))
             for chunk in chunks:
                 f.write(json.dumps(asdict(chunk), ensure_ascii=False) + "\n")
             total += len(chunks)
             print(f"{report.report_id}: {len(chunks)} chunks")
-    return total
+    return total, missing
 
 
 def load_chunks(path: Path = CHUNKS_PATH) -> list[Chunk]:
