@@ -26,6 +26,7 @@ The CSB has documented cases where the warning was already on record:
 ## The data
 
 - The [US Chemical Safety Board](https://www.csb.gov/investigations/completed-investigations/?Type=2) lists 134 completed investigations (counted 14 Dec 2026). Each final report has a timeline, causes, failed safeguards and recommendations.
+- **We use 50 of them** ([`data/reports.csv`](../data/reports.csv)). Left out: about 20 entries with no full report (only a short safety bulletin or a general study), and investigations outside the process industries (a university lab, a propane leak in a shop, a hydroelectric tunnel). 50 is enough to test the whole chain in week 1, and it downloads and processes in minutes. Adding reports means adding rows to the CSV; week 2's evals will show whether more coverage is worth it.
 - The reports are US federal government work, published free. This project is not affiliated with the CSB and links every citation back to the original PDF.
 
 ## User and job (hypotheses, to validate by interview in project 2)
