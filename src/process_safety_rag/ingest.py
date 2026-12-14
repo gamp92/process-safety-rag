@@ -10,6 +10,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 
 from process_safety_rag.catalog import DATA_DIR, Report
 
@@ -30,9 +31,21 @@ class Chunk:
 
 
 def extract_pages(pdf_path: Path) -> list[str]:
-    """Return the text of each page (index 0 is page 1)."""
+    """Return the text of each page (index 0 is page 1).
+
+    A damaged page becomes an empty string with a warning instead of
+    stopping the whole ingest: one bad page out of 97 should not cost the
+    other 96, or the other reports.
+    """
     reader = PdfReader(pdf_path)
-    return [page.extract_text() or "" for page in reader.pages]
+    pages = []
+    for number, page in enumerate(reader.pages, start=1):
+        try:
+            pages.append(page.extract_text() or "")
+        except PyPdfError as e:
+            print(f"  warning: {pdf_path.name} page {number} unreadable, skipped ({e})")
+            pages.append("")
+    return pages
 
 
 def split_words(

@@ -37,3 +37,25 @@ def test_ingest_reports_missing_pdfs(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)  # REPORT.pdf_path is relative, so nothing exists here
     total, missing = ingest([REPORT], tmp_path / "chunks.jsonl")
     assert (total, missing) == (0, ["acme"])
+
+
+def test_extract_pages_skips_a_damaged_page(monkeypatch, tmp_path):
+    from pypdf.errors import PdfStreamError
+
+    from process_safety_rag import ingest as ingest_module
+
+    class Page:
+        def __init__(self, text):
+            self.text = text
+
+        def extract_text(self):
+            if self.text is None:
+                raise PdfStreamError("Stream has ended unexpectedly")
+            return self.text
+
+    class FakeReader:
+        def __init__(self, path):
+            self.pages = [Page("first"), Page(None), Page("third")]
+
+    monkeypatch.setattr(ingest_module, "PdfReader", FakeReader)
+    assert ingest_module.extract_pages(tmp_path / "x.pdf") == ["first", "", "third"]
