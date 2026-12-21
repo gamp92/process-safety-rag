@@ -132,6 +132,8 @@ def to_markdown(results: list[Result], k: int) -> str:
         "|---|---|---|---|---|",
     ]
     for name, s in summary.items():
+        if not s["n"]:
+            continue
         lines.append(
             f"| {name} | {s['n']} | {s['report_hit']:.0%} | {s['page_hit']:.0%} "
             f"| {s['cause_hit']:.0%} |"
