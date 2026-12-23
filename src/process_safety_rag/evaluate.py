@@ -1,0 +1,151 @@
+"""Retrieval evals: does search bring back the right report, page and cause?
+
+A golden set is a list of unit or change descriptions, each labelled by hand
+with the CSB reports a HAZOP team should see and the pages that matter.
+Three scores, measured separately because each one fails differently:
+
+- report hit: an expected report is in the top k.
+- page hit: a retrieved chunk is on a labelled page of that report.
+  The right report on the wrong page counts as a miss.
+- cause hit: a retrieved chunk is on a page that explains the cause,
+  not one that only names the equipment.
+
+Each question also says how it was written: `seen` (with the report open)
+or `blind` (from memory, the way a new engineer would phrase it). Keyword
+search should do worse on blind ones; splitting the score shows by how much.
+"""
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Protocol
+
+from process_safety_rag.ingest import Chunk
+
+GOLDEN_PATH = Path("evals") / "golden.jsonl"
+WRITTEN_AS = ("seen", "blind")
+
+
+@dataclass(frozen=True)
+class Expected:
+    """One report a question should retrieve, with its labelled pages."""
+
+    report_id: str
+    pages: frozenset[int]  # pages relevant to the scenario
+    cause_pages: frozenset[int]  # subset of pages that explain the cause
+
+
+@dataclass(frozen=True)
+class Question:
+    qid: str
+    written: str  # "seen" or "blind"
+    description: str
+    expected: tuple[Expected, ...]
+
+
+@dataclass(frozen=True)
+class Result:
+    question: Question
+    report_hit: bool
+    page_hit: bool
+    cause_hit: bool
+    retrieved: tuple[tuple[str, int], ...]  # (report_id, page) in rank order
+
+
+class Retriever(Protocol):
+    def search(self, query: str, k: int = 12) -> list[tuple[Chunk, float]]: ...
+
+
+def load_golden(path: Path = GOLDEN_PATH) -> list[Question]:
+    """Read and validate the golden set; fail loudly on a bad label."""
+    questions = []
+    with path.open(encoding="utf-8") as f:
+        for line_no, line in enumerate(f, start=1):
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row["written"] not in WRITTEN_AS:
+                raise ValueError(f"line {line_no}: written must be one of {WRITTEN_AS}")
+            expected = []
+            for e in row["expected"]:
+                pages = frozenset(e["pages"])
+                cause_pages = frozenset(e["cause_pages"])
+                if not cause_pages <= pages:
+                    raise ValueError(
+                        f"line {line_no}: cause_pages must be a subset of pages"
+                    )
+                expected.append(Expected(e["report_id"], pages, cause_pages))
+            if not expected:
+                raise ValueError(f"line {line_no}: no expected reports")
+            questions.append(
+                Question(row["id"], row["written"], row["description"], tuple(expected))
+            )
+    return questions
+
+
+def score_question(question: Question, retriever: Retriever, k: int = 12) -> Result:
+    retrieved = tuple(
+        (chunk.report_id, chunk.page)
+        for chunk, _ in retriever.search(question.description, k=k)
+    )
+    by_report = {e.report_id: e for e in question.expected}
+    hits = [(by_report[r], page) for r, page in retrieved if r in by_report]
+    return Result(
+        question=question,
+        report_hit=bool(hits),
+        page_hit=any(page in e.pages for e, page in hits),
+        cause_hit=any(page in e.cause_pages for e, page in hits),
+        retrieved=retrieved,
+    )
+
+
+def evaluate(
+    questions: list[Question], retriever: Retriever, k: int = 12
+) -> list[Result]:
+    return [score_question(q, retriever, k) for q in questions]
+
+
+def summarize(results: list[Result]) -> dict[str, dict[str, float]]:
+    """Hit rates per group: all questions, then seen and blind separately."""
+    groups = {"all": results}
+    for written in WRITTEN_AS:
+        groups[written] = [r for r in results if r.question.written == written]
+    summary = {}
+    for name, rows in groups.items():
+        n = len(rows)
+        summary[name] = {
+            "n": n,
+            "report_hit": sum(r.report_hit for r in rows) / n if n else 0.0,
+            "page_hit": sum(r.page_hit for r in rows) / n if n else 0.0,
+            "cause_hit": sum(r.cause_hit for r in rows) / n if n else 0.0,
+        }
+    return summary
+
+
+def to_markdown(results: list[Result], k: int) -> str:
+    """A report a person can read: the scores, then every miss."""
+    summary = summarize(results)
+    lines = [
+        f"# Retrieval eval (top {k})",
+        "",
+        "| Group | n | Report hit | Page hit | Cause hit |",
+        "|---|---|---|---|---|",
+    ]
+    for name, s in summary.items():
+        if not s["n"]:
+            continue
+        lines.append(
+            f"| {name} | {s['n']} | {s['report_hit']:.0%} | {s['page_hit']:.0%} "
+            f"| {s['cause_hit']:.0%} |"
+        )
+    lines += ["", "## Per question", ""]
+    lines.append("| id | written | report | page | cause | top 3 retrieved |")
+    lines.append("|---|---|---|---|---|---|")
+    mark = {True: "yes", False: "**no**"}
+    for r in results:
+        top = ", ".join(f"{rid} p{page}" for rid, page in r.retrieved[:3]) or "nothing"
+        lines.append(
+            f"| {r.question.qid} | {r.question.written} | {mark[r.report_hit]} "
+            f"| {mark[r.page_hit]} | {mark[r.cause_hit]} | {top} |"
+        )
+    return "\n".join(lines) + "\n"

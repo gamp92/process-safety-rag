@@ -1,4 +1,4 @@
-"""Command line: `psr download`, `psr ingest`, `psr brief "..."`."""
+"""Command line: `psr download`, `psr ingest`, `psr brief "..."`, `psr eval`."""
 
 import argparse
 from pathlib import Path
@@ -15,6 +15,13 @@ def main(argv: list[str] | None = None) -> None:
     brief.add_argument("description", help="the unit, equipment or change under review")
     brief.add_argument(
         "--out", type=Path, help="also save the brief to this Markdown file"
+    )
+    evals = sub.add_parser("eval", help="score retrieval against evals/golden.jsonl")
+    evals.add_argument(
+        "--k", type=int, default=12, help="chunks retrieved per question"
+    )
+    evals.add_argument(
+        "--out", type=Path, help="also save the report to this Markdown file"
     )
     args = parser.parse_args(argv)
 
@@ -53,6 +60,21 @@ def main(argv: list[str] | None = None) -> None:
         doc = to_markdown(
             args.description, generate_brief(args.description, BM25Index(load_chunks()))
         )
+        print(doc)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(doc, encoding="utf-8")
+    elif args.command == "eval":
+        from process_safety_rag.evaluate import evaluate, load_golden, to_markdown
+        from process_safety_rag.ingest import CHUNKS_PATH, load_chunks
+        from process_safety_rag.retrieve import BM25Index
+
+        if not CHUNKS_PATH.exists():
+            parser.exit(
+                1, "No chunks yet: run `psr download` and `psr ingest` first.\n"
+            )
+        results = evaluate(load_golden(), BM25Index(load_chunks()), k=args.k)
+        doc = to_markdown(results, args.k)
         print(doc)
         if args.out:
             args.out.parent.mkdir(parents=True, exist_ok=True)
