@@ -328,3 +328,133 @@ Status: **draft**, to be checked by a process engineer. Quotes are cut from the 
 | 54 | new | …truments: Level control failure due to inaccurate available volume calculation; no high-level alarm to notify ship to stop transfer or divert flow; no AOPS with ability to shut down or divert flow into tank Lack of reliable… |
 | 77 | new | …e unable to terminate receipt because they were unable to recognize they had an overfill developing. Had CAPECO been required to use a functioning independent high-level alarm and automatic overfill prevention system, surpassing… |
 | 83 | new | …operation to transfer gasoline from the vessel Cape Bruny tanker ship, gasoline overflowed from CAPECO Tank 409, resulting in a vapor cloud formation encompassing approximately 107 acres of the CAPECO tank farm. 2) The gasoline… |
+
+# Blind questions
+
+Relevant reports were chosen by what the reports describe, before running retrieval. Cause pages follow the same rule; where a report is shared with a seen question, the labels are the same.
+
+## b03 · tosco-avon, sunoco-nederland
+
+- Description: *Overhead outlet piping from the top of a distillation tower. Replace it because it is old and rusted. Worry: it is not welded properly.*
+
+**tosco-avon**: 45 relevant pages; cause pages [11, 13, 15, 16, 17, 28, 30, 41, 49, 52, 53, 54, 55, 56, 72]
+
+| Page | Evidence |
+|---|---|
+| 11 | …poration (UDS) purchased the facility in September 2000 and renamed it the Golden Eagle refinery. Because of the serious nature of this incident, and the fact that another fatality had occurred at the Avon facility in 1997, the… |
+| 13 | …11 touch, indicating that one or more isolation valves were leaking. Numerous attempts to drain the piping were unsuccessful; a failed attempt to ream out the drain lines and the removal of a small… |
+| 15 | …fy and examine potential hazards connected with a process or activity (CCPS, 1992; p. 7). ES.4 Root Causes 1. Tosco Avon refinerys maintenance management system did not recognize or control serious hazards posed by performing… |
+| 16 | …uirements such as draining could not be accomplished. 2. Toscos safety management oversight system did not detect or correct serious deficiencies in the execution of maintenance and review of process changes at its Avon… |
+| 17 | …ment was aware that opera- tional problems would increase corrosion rates in the naphtha line, they did not take timely corrective actions to prevent plug- ging and excessive corrosion in the piping. ES.6 Recommendations Tosco… |
+| 28 | …e operator logbook stated that draining would be attempted on Monday, February 22. However, workers did not attempt to drain the naphtha piping on February 22. The hot work permit for cutting the decksigned by the shift… |
+| 30 | …re 6). When the saw pierced the inside diameter of the pipe wall, a small amount of liquid began to leak from the line. The worker operating the saw ceased cutting and was sent to obtain a pipe clamp to seal the leak. 2.2.3… |
+| 41 | …ish Petroleums Grangemouth refinery in Scotland was similar to the 1999 Tosco fire.28 The job that led to the Grangemouth incident involved the attempted isolation of a section of a live flare line to remove a faulty valve. Four… |
+| 49 | …its to release flammable liquids into an open container or onto the ground. Supervisors and workers did not perceive that this departure from Tosco procedures was a serious hazard.  40 The pipe was cut using a pneumatic… |
+| 52 | …50 Following the incident, Cal/OSHA commissioned a metallurgical analysis of the failed piping and components. It was determined that the bypass valve was eroded to such an extent thatwhen closedit leaked (Figure 7) at… |
+| 53 | …51 crude feed. The combination of corrosive salts and water in the naphtha piping led to excessive accelerated oxidation, which produced the original leak as well as the plugging in the piping and erosion/corrosion in the… |
+| 54 | …52 MOC review of changes in the feedstocks contributed to causing excessive rates of corrosion in the naphtha piping. In addition, management did not conduct an MOC review for the process change of… |
+| 55 | …53 4.0 Root and Contributing Causes 4.1 Root Causes1. Tosco Avon refinerys maintenance management system did not recognize or control serious hazards posed by… |
+| 56 | … hazardous work activities. I Inconsistent use of MOC reviews for process changes. 4.2 Contributing Causes 1. Tosco Avon refinery management did not conduct an MOC review of operational changes that led to excessive corrosion… |
+| 72 | …70 1980s. Tosco did not modify their corrosion control program to address continued equipment corrosion associated leaks. G Toscos mechanical integrity… |
+
+**sunoco-nederland**: 28 relevant pages; cause pages [7, 23, 32, 34, 35, 36]
+
+| Page | Evidence |
+|---|---|
+| 7 | …c.) was welding a piping segment at the Sunoco Nederland crude oil terminal. The fire and explosion caused overpressure within the pipe segment, causing CARBER isolation tools, that had been installed as part of the project, and… |
+| 23 | …he work permit issued the night of the incident, atmospheric testing was conducted at 7:00 p.m. and did not detect any flammable vapors. There were no accounts of the specifics on the exact location(s) of where atmospheric… |
+| 32 | …ent the fire and explosion that occurred at the Nederland terminal. Sunoco, and subsequently L-Con, did not ensure adequate mitigation strategies were implemented to prevent a fire/explosion during hot work activities. While the… |
+| 34 | …hat equipment shall be isolated and decontaminated by purging or flushing. In this instance, Sunoco did not take measures to decontaminate the equipment prior to conducting hot work. However, the procedure is unclear since… |
+| 35 | …or/air mixture inside the pipe was flammable. The flammable atmosphere inside the pipe was confined due to inside the pipe at the time of the incident is unknown. However, given the contents inside the pipe ignited, the CSB… |
+| 36 | … ensure it is free of hydrocarbon vapors. 3 Conclusions 3.1 Findings 1. Sunoco’s Hot Work procedure did not adequately state that hot work on equipment that contained or previously contained flammable material, was not permitted… |
+
+## b01 · exxonmobil-torrance, husky-superior
+
+- Description: *Fluid catalytic cracking (FCC) unit. Change the poisoned catalyst. Worry: the new catalyst causes plugging.*
+- Equipment changed after writing (coker fractionators use no catalyst). Original: Coker fractionator. Change the poisoned catalyst. Worry: the new catalyst causes plugging.
+
+**exxonmobil-torrance**: 54 relevant pages; cause pages [6, 18, 25, 27, 28, 32, 33, 34, 41, 44, 55, 56, 66]
+
+| Page | Evidence |
+|---|---|
+| 6 | …tenance while the unit was in an idled mode of operation; preparations for the maintenance activity caused a pressure deviation that allowed hydrocarbons to backflow through the process and ignite in the ESP. The CSB found that… |
+| 18 | …after the FCC unit went into Safe Park and the SCSV closed, the catalyst particles from the reactor leaked through the SCSV and entered the regenerator (Appendix A). The SCSV safeguard failed because the damaged SCSV likely could… |
+| 25 | …CSB · ExxonMobil Torrance Refinery Investigation Report 25 5.0 CAUSAL ANALYSIS OF FEBRUARY 18 EXPLOSION The CSB identified key factors that contributed to a flammable mixture accumulating inside of the… |
+| 27 | …erate the FCC unit while in Safe Park.48 Despite the additional safety management system flaws that led to this incident, which will be discussed later in this report, the development of and adherence to a robust procedure that… |
+| 28 | …minimum steam flow rate (2,000 pounds per hour) to feed to the reactor. Operating at this flow rate did not, however, ensure that the reactor pressure was kept above the main column pressure. A better parameter to measure could… |
+| 32 | … of the incident, however, the SCSV could not function as an effective safeguard during Safe Park because it had severely eroded during its six years of operation. Leading to the incident, ExxonMobil refinery personnel became… |
+| 33 | …ond its design intent. With this qualifier, the CSB discusses in this section the deficiencies that resulted in the SCSV not sufficiently sealing during the 2015 Safe Park. The SCSV operates in a severely erosive service. The… |
+| 34 | … a result, on the day of the incident, the eroded SCSV could not establish a catalyst safeguard and did not prevent hydrocarbons from entering the air side of the FCC unit. 5.3.2 EXTENDED OPERATION OF SCSV ExxonMobil performed… |
+| 41 | …Report 41 FCC UNIT REMAINED IN SAFE PARK AND WAS NOT SHUT DOWN From the time the vibrating expander caused the FCC unit to go into Safe Park until the explosion two days later, the FCC unit remained energized and hydrocarbons… |
+| 44 | …SP. FIGURE 34 Configuration used to isolate expander outlet for blinding ExxonMobil hazard analyses did not sufficiently address the risk of hydrocarbon backflow to the ESP. This oversight resulted in an FCC unit design that… |
+| 55 | …ntroduced by the procedure change. 7. Control valves typically should not be used as block valves because fluid flow through a partially open control valve can cause damage to the valve that can limit its ability to fully seal.… |
+| 56 | …was preventable; weaknesses in the ExxonMobil Torrance refinery’s process safety management program led to a hydrocarbon backflow in the FCC unit and ignition in the ESP. ExxonMobil did not develop a procedure specifically for… |
+| 66 | …nd in 2015 it took 9 minutes (see Figure A-2). This likely indicates that the fully closed SCSV was leaking both in 2012 and 2015. The leak rate in 2015 was likely faster due to the advanced erosion of the SCSV. Industry experts… |
+
+**husky-superior**: 70 relevant pages; cause pages [13, 15, 16, 17, 57, 81, 85, 115, 119, 121, 138, 144, 163, 164, 165, 168]
+
+| Page | Evidence |
+|---|---|
+| 13 | … unit shutdown, it is critical to separate air from hydrocarbons to prevent an explosive mixture, because unlike most refinery operations, an FCC unit processes both air and flammable hydrocarbons inside interconnected process… |
+| 15 | …ent systems that contributed to the incident: • Process safety information: Husky Superior Refinery did not maintain some of the FCC licensor’s critical safety technology as part of its process safety information (“PSI”) package,… |
+| 16 | …n column—was also possible. In addition, employees responsible for Husky Superior Refinery FCC unit did not discuss or appear to understand that the failure of the reactor steam barrier was a cause of the ExxonMobil Torrance… |
+| 17 | …s equipment containing flammable material, which ignited and exploded. Husky Superior Refinery also failed to ensure the integrity of its FCC unit slide valves for use during transient operation. A severely eroded slide valve… |
+| 57 | … circulation stopped, the regenerator continued to operate at a higher pressure than the reactor. Because gas flows from high to low pressure, air from the regenerator entered the reactor past the catalyst slide valves through… |
+| 81 | …bnormalities at the refinery on the morning of the incident, so the FCC unit activities were likely causing the oxygen fluctuations in the process gas system. Given the complexity of a typical refinery’s interconnected utility… |
+| 85 | …onded with slide valves or catalyst levels. One operator explained, “There is no air on that side because we just have this spent slide valve and the regen slide valve shut. So it’s just the flue gas that’s going out [...] to… |
+| 115 | …edure included warning language for recognizing a hydrocarbon reverse flow into the regenerator but did not provide guidance for steps required to correct or avoid the deviation. The following procedure excerpts describe abnormal… |
+| 119 | …re, instead of being routed to the gas concentration unit as occurred during this incident. The CSB did not find evidence that Husky Superior Refinery employees recognized how venting changes to its FCC unit shutdown procedure… |
+| 121 | …cussion of steady state conditions. The 1995 PHA team identified the following scenarios that could cause air operating conditions for the FCCU. Certain start-up, standby and emergency shutdown conditions were considered if they… |
+| 138 | …t the pressure balance, and the introduction of steam that we are able to control what and how much leaks from these valves. We do not consider the slide valve closure as the final elementa in the safety system. We require that… |
+| 144 | …ce, California had explosions occur in the FCC unit while it was shut down. Both incidents occurred due to the spent slide valve being eroded and not maintaining a catalyst barrier between the reactor and regenerator. During… |
+| 163 | …ocarbon, creating the dangerous conditions that enabled this explosion. 11. Husky Superior Refinery did not identify or control the potential explosion hazard from accumulating air within the gas concentration unit containing… |
+| 164 | …t of air was entering the main column and taken the necessary steps to prevent this incident. 18. Because Husky Superior Refinery depended on catalyst slide valves to ensure safety by keeping the air and hydrocarbon systems… |
+| 165 | …regarding the overall quality of the refinery’s operating procedures was ineffective and ultimately did not improve the quality of the FCC unit’s operating procedures enough to help prevent this incident. 28. Husky Superior… |
+| 168 | …167 Investigation Report 5.2 Cause The CSB determined that Husky Superior Refinery explosion, which occurred during the shutdown of the FCC unit, was caused by… |
+
+## b02 · tosco-avon
+
+- Description: *Atmospheric tower. Change the trays in the middle zone. Worry: the temperature profile changes.*
+- Equipment changed after writing (trays are in the tower, not the preheater). Original: Atmospheric tower preheater. Change the trays in the middle zone. Worry: the temperature profile changes.
+
+**tosco-avon**: 45 relevant pages; cause pages [17, 52, 53, 54, 56]
+
+| Page | Evidence |
+|---|---|
+| 17 | …ment was aware that opera- tional problems would increase corrosion rates in the naphtha line, they did not take timely corrective actions to prevent plug- ging and excessive corrosion in the piping. ES.6 Recommendations Tosco… |
+| 52 | …50 Following the incident, Cal/OSHA commissioned a metallurgical analysis of the failed piping and components. It was determined that the bypass valve was eroded to such an extent thatwhen closedit leaked (Figure 7) at… |
+| 53 | …51 crude feed. The combination of corrosive salts and water in the naphtha piping led to excessive accelerated oxidation, which produced the original leak as well as the plugging in the piping and erosion/corrosion in the… |
+| 54 | …52 MOC review of changes in the feedstocks contributed to causing excessive rates of corrosion in the naphtha piping. In addition, management did not conduct an MOC review for the process change of… |
+| 56 | … hazardous work activities. I Inconsistent use of MOC reviews for process changes. 4.2 Contributing Causes 1. Tosco Avon refinery management did not conduct an MOC review of operational changes that led to excessive corrosion… |
+
+## b04 · capeco
+
+- Description: *Jet fuel tank. Change the level gauge. Worry: an overflow happens.*
+
+**capeco**: 77 relevant pages; cause pages [10, 23, 25, 35, 36, 39, 42, 46, 54, 77, 83]
+
+| Page | Evidence |
+|---|---|
+| 10 | … 2015 10 U.S. CHEMICAL SAFETY AND HAZARD INVESTIGATION BOARD Final determined the root and systemic causes of this incident. The CSB investigators coordinated their work with the Puerto Rico Occupational Safety and Health… |
+| 23 | …ree feet above the ground but could not hear or see gasoline overflowing from the vents on Tank 409 due to lack of lighting and the topography of the tank farm.19 As of illumination, they observed a white fog approximately three… |
+| 25 | …ulations are approximations based on the tank gauging tickets and strapping tables from CAPECO. The CSB determined nearly 200,000 gallons of gasoline,21 the equivalent of 20 fully loaded gasoline tanker trucks, rushed out of six… |
+| 35 | …or the remaining cleanup at the CAPECO site.49 6.0 INCIDENT ANALYSIS 6.1 Systemic Failure at CAPECO Led to Failure of the Overfill Prevention System The CSB determined that numerous technical and systemic failures contributed to… |
+| 36 | …n Petroleum Company Final October 2015 36 U.S. CHEMICAL SAFETY AND HAZARD INVESTIGATION BOARD Final causal factors” from various layers.53 The deficiencies or holes at each layer of protection are constantly increasing or… |
+| 39 | …ts at the facility and the extended time that the level detection equipment remained out of service due to failure. 6.5.2 Float and Tape Gauges Prone to Failure Float and tape gauges, which the aboveground storage tank industry… |
+| 42 | …hat CAPECO’s standard operating procedures only addressed activities requiring a permit to work and did not cover terminal operations. When CAPECO became a fuel storage depot, it was no longer required to follow standards that… |
+| 46 | …ee Figure 15.) In some cases, the valve position could not be determined with a visual inspection because the rising stem valve position was hidden in the sump. (See Figure 15, center photo.) Furthermore, none of the dike valves… |
+| 54 | …automated level control system under remote supervision Functionality of gauging system at incident Failed Failed Independent high level alarm Not present Present but not functioning Redundant alarms Not present Not Type of tank… |
+| 77 | …gory. CAPECO, for example, was a fully attended facility that would have fallen under Category 1. Because the level instrument did not function appropriately, operators were unable to terminate receipt because they were unable to… |
+| 83 | …their member facilities by endorsing and publicizing best industry practices. 9.0 ROOT AND SYSTEMIC CAUSES The CSB’s investigation identified the following key findings: Physical Cause 1) During an operation to transfer gasoline… |
+
+## b05 · tesoro-anacortes
+
+- Description: *Hydrotreater cooling chiller. Preventive maintenance. Worry: the heat transfer capacity decreases.*
+
+**tesoro-anacortes**: 114 relevant pages; cause pages [13, 76, 138]
+
+| Page | Evidence |
+|---|---|
+| 13 | …um refinery4 in Anacortes, Washington (“the Tesoro Anacortes Refinery”), experienced a catastrophic rupture of a heat exchanger in the Catalytic Reformer / Naphtha Hydrotreater unit (“the NHT unit”). The heat exchanger, known as… |
+| 76 | …ing nonroutine as well as normal (routine) operating modes. The 1996 Shell Oil PHA for the NHT unit did not evaluate or identify any issues related to nonroutine hazardous work associated with the frequent NHT heat exchanger… |
+| 138 | …AZARD INVESTIGATION BOARD 126 The startup of the NHT heat exchangers was hazardous nonroutine work. Leaks routinely developed that posed hazards to workers conducting the startup activities. Shell Oil and Tesoro PHAs at the… |
