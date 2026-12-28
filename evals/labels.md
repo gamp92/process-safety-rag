@@ -474,7 +474,7 @@ Relevant reports were chosen from what the reports describe, before running retr
 | 69 | …While Marathon’s internal standards exceeded API RP 556 guidance in requiring some flame detection protection, inadequate engineering safeguards to prevent afterburning, such as flame detection and the availability of combustibles… |
 | 70 | …5.2 CAUSE The CSB determined that the cause of the incident was overheating of the fired heater’s tubes because (1) a misaligned (open) valve diverted a significant amount of process flow away from the fired heater; and (2) two of… |
 
-## a02 · giant-gallup
+## a02 · giant-gallup, itc-deer-park
 
 - Description: *Naphtha transfer pump. Replace the worn mechanical seal with one from a different supplier. Worry: the seal leaks and catches fire.*
 
@@ -487,6 +487,22 @@ Relevant reports were chosen from what the reports describe, before running retr
 | 7 | …Giant management did not investi- gate why excessive iron fluoride generation in the process caused the mechanical seals on the alkylate recirculation pumps to fail repeat- edly.… |
 | 8 | …Both the plant operator who at- tached the locks and the mechanics who removed the pump mistakenly believed the suction valve had been closed, in part because the valve wrench was perpendicular to the normal pipe flow.… |
 | 9 | …9 Technically, the wrench was not in- tended to indicate valve position be- cause the valve was equipped with the position indicator, which was lo- cated on the valve stem.… |
+
+**itc-deer-park**: 57 relevant pages; cause pages [7, 9, 41, 46, 47, 48, 50, 51, 54]
+
+Added after seeing it in the BM25 results; the author judged it relevant.
+
+| Page | Evidence |
+|---|---|
+| 7 | …The mechanical seal on the pump failed on March 17, 2019, allowing butane-enriched naphtha product to release from the pump while it continued to operate… |
+| 9 | …the cause of the incident was the release of flammable butane-enriched naphtha vapor from the failed Tank 80-8 circulation pump, which accumulated in the area and ignited… |
+| 41 | …Severe degradation and wear damage were observed on the pump shaft, seal, and outboard bearing… |
+| 46 | …Once the outboard bearing failed, the pump shaft would have been left largely unsupported… |
+| 47 | …the gland nuts loosening from the seal chamber studs, which allowed the seal gland to separate from the seal chamber cover… |
+| 48 | …Tank 80-8 was not equipped with a flammable gas detection system to warn personnel of a hazardous atmosphere… |
+| 50 | …This rebuild work included the installation of new inboard and outboard bearings and a new mechanical seal… |
+| 51 | …ITC did not have a written pump rebuild or replacement procedure in place that referenced the pump manufacturer’s recommended instructions… |
+| 54 | …Tank 80-8 was not equipped with a flammable gas detection system to warn personnel of a hazardous atmosphere resulting from loss of containment… |
 
 ## a03 · motiva-delaware-city
 
