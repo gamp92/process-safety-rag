@@ -1,0 +1,29 @@
+# Equivalent process-safety terms, one group per line, separated by ";".
+# Taken from general refinery and chemical-plant vocabulary (abbreviations and
+# common alternative names), NOT from the eval questions that fail: tuning the
+# list to the golden set would inflate the score. Lines starting with # are ignored.
+relief valve; pressure relief valve; safety relief valve; safety valve; PSV; PRV; relief device; pressure relief device
+rupture disk; rupture disc; bursting disc; burst disk
+heat exchanger; exchanger; HX; cooler; condenser
+level gauge; level indicator; level transmitter; level instrument; tank gauge; level measurement
+high level alarm; LAH; high-level alarm
+overfill; overflow; overfilled; overflowed; overflowing
+emergency shutdown; ESD; emergency shut down
+isolation valve; block valve; shutoff valve; shut-off valve; ROEIV; ROSOV; emergency isolation valve
+management of change; MOC
+process hazard analysis; PHA; HAZOP; hazard analysis
+lockout tagout; lockout/tagout; LOTO; lock out tag out
+hot work; welding; cutting and welding
+mechanical seal; pump seal; seal failure
+flammable vapor; flammable vapour; vapor cloud; vapour cloud
+hydrogen sulfide; H2S
+hydrofluoric acid; HF
+liquefied petroleum gas; LPG; propane
+fluid catalytic cracking; FCC; cat cracker
+naphtha hydrotreater; NHT; hydrotreater; hydrotreating unit
+crude unit; crude distillation unit; CDU; atmospheric tower; atmospheric column; crude tower
+fired heater; furnace; heater
+storage tank; aboveground storage tank; AST
+piping; pipe; pipework
+corrosion; corroded; thinning; wall loss
+runaway reaction; runaway; uncontrolled reaction; thermal runaway
