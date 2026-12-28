@@ -10,7 +10,7 @@
 
 - `written`: `seen` (written with the report open) or `blind` (written from memory, without the report).
 - `pages` and `cause_pages` are PDF page numbers (the viewer's page, not the number printed on the page).
-- `labels: "draft"` until a process engineer has checked them.
+- `labels`: `draft` until a process engineer has checked them, then `reviewed`.
 
 ## Labelling rule
 

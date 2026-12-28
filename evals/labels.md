@@ -1,7 +1,7 @@
 # Golden set labels: why each cause page counts
 
 Generated on 23 Dec 2026 by reading candidate pages of each whole report (see README.md for the rule).
-Status: **draft**, to be checked by a process engineer. Quotes are cut from the extracted PDF text.
+Status: the blind questions were **reviewed** by the project author on 28 Dec 2026; the seen ones are still **draft**. Quotes are cut from the extracted PDF text.
 
 ## s01 · bp-texas-city
 
@@ -340,32 +340,34 @@ Relevant reports were chosen by what the reports describe, before running retrie
 
 - Description: *Overhead outlet piping from the top of a distillation tower. Replace it because it is old and rusted. Worry: it is not welded properly.*
 
-**tosco-avon**: 45 relevant pages; cause pages [11, 13, 15, 16, 17, 28, 30, 41, 49, 52, 53, 54, 55, 56, 72]
+**tosco-avon**: 46 relevant pages; cause pages [11, 13, 14, 15, 16, 17, 30, 41, 49, 50, 51, 52, 53, 54, 55, 56, 71, 72]
 
 | Page | Evidence |
 |---|---|
 | 11 | …poration (UDS) purchased the facility in September 2000 and renamed it the Golden Eagle refinery. Because of the serious nature of this incident, and the fact that another fatality had occurred at the Avon facility in 1997, the… |
 | 13 | …11 touch, indicating that one or more isolation valves were leaking. Numerous attempts to drain the piping were unsuccessful; a failed attempt to ream out the drain lines and the removal of a small… |
+| 14 | …Tosco did not perform a management of change (MOC) review to examine potential hazards related to process changes, including operating the crude desalter beyond its design parameters… |
 | 15 | …fy and examine potential hazards connected with a process or activity (CCPS, 1992; p. 7). ES.4 Root Causes 1. Tosco Avon refinerys maintenance management system did not recognize or control serious hazards posed by performing… |
 | 16 | …uirements such as draining could not be accomplished. 2. Toscos safety management oversight system did not detect or correct serious deficiencies in the execution of maintenance and review of process changes at its Avon… |
 | 17 | …ment was aware that opera- tional problems would increase corrosion rates in the naphtha line, they did not take timely corrective actions to prevent plug- ging and excessive corrosion in the piping. ES.6 Recommendations Tosco… |
-| 28 | …e operator logbook stated that draining would be attempted on Monday, February 22. However, workers did not attempt to drain the naphtha piping on February 22. The hot work permit for cutting the decksigned by the shift… |
 | 30 | …re 6). When the saw pierced the inside diameter of the pipe wall, a small amount of liquid began to leak from the line. The worker operating the saw ceased cutting and was sent to obtain a pipe clamp to seal the leak. 2.2.3… |
 | 41 | …ish Petroleums Grangemouth refinery in Scotland was similar to the 1999 Tosco fire.28 The job that led to the Grangemouth incident involved the attempted isolation of a section of a live flare line to remove a faulty valve. Four… |
 | 49 | …its to release flammable liquids into an open container or onto the ground. Supervisors and workers did not perceive that this departure from Tosco procedures was a serious hazard.  40 The pipe was cut using a pneumatic… |
+| 50 | …The accelerated rate of corrosion in the naphtha piping was predominantly caused by a decrease in desalter performance and the entry of excessive amounts of water and corrosives into the fractionator… |
+| 51 | …nor did they implement corrective actions in a timely way to prevent material from plugging the pipe and to prohibit excessive corrosion in the unit… |
 | 52 | …50 Following the incident, Cal/OSHA commissioned a metallurgical analysis of the failed piping and components. It was determined that the bypass valve was eroded to such an extent thatwhen closedit leaked (Figure 7) at… |
 | 53 | …51 crude feed. The combination of corrosive salts and water in the naphtha piping led to excessive accelerated oxidation, which produced the original leak as well as the plugging in the piping and erosion/corrosion in the… |
 | 54 | …52 MOC review of changes in the feedstocks contributed to causing excessive rates of corrosion in the naphtha piping. In addition, management did not conduct an MOC review for the process change of… |
 | 55 | …53 4.0 Root and Contributing Causes 4.1 Root Causes1. Tosco Avon refinerys maintenance management system did not recognize or control serious hazards posed by… |
 | 56 | … hazardous work activities. I Inconsistent use of MOC reviews for process changes. 4.2 Contributing Causes 1. Tosco Avon refinery management did not conduct an MOC review of operational changes that led to excessive corrosion… |
+| 71 | …The cause of the naphtha line leak precipitating replacement of the line was erosion-corrosion due to aqueous ammonium chlorides… |
 | 72 | …70 1980s. Tosco did not modify their corrosion control program to address continued equipment corrosion associated leaks. G Toscos mechanical integrity… |
 
-**sunoco-nederland**: 28 relevant pages; cause pages [7, 23, 32, 34, 35, 36]
+**sunoco-nederland**: 28 relevant pages; cause pages [7, 32, 34, 35, 36]
 
 | Page | Evidence |
 |---|---|
 | 7 | …c.) was welding a piping segment at the Sunoco Nederland crude oil terminal. The fire and explosion caused overpressure within the pipe segment, causing CARBER isolation tools, that had been installed as part of the project, and… |
-| 23 | …he work permit issued the night of the incident, atmospheric testing was conducted at 7:00 p.m. and did not detect any flammable vapors. There were no accounts of the specifics on the exact location(s) of where atmospheric… |
 | 32 | …ent the fire and explosion that occurred at the Nederland terminal. Sunoco, and subsequently L-Con, did not ensure adequate mitigation strategies were implemented to prevent a fire/explosion during hot work activities. While the… |
 | 34 | …hat equipment shall be isolated and decontaminated by purging or flushing. In this instance, Sunoco did not take measures to decontaminate the equipment prior to conducting hot work. However, the procedure is unclear since… |
 | 35 | …or/air mixture inside the pipe was flammable. The flammable atmosphere inside the pipe was confined due to inside the pipe at the time of the incident is unknown. However, given the contents inside the pipe ignited, the CSB… |
