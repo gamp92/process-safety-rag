@@ -421,10 +421,14 @@ Relevant reports were chosen by what the reports describe, before running retrie
 
 - Description: *Hydrotreater cooling chiller. Preventive maintenance. Worry: the heat transfer capacity decreases.*
 
-**tesoro-anacortes**: 114 relevant pages; cause pages [13, 76, 138]
+**tesoro-anacortes**: 114 relevant pages; cause pages [13, 32, 71, 76, 80, 138, 145]
 
 | Page | Evidence |
 |---|---|
 | 13 | …um refinery4 in Anacortes, Washington (“the Tesoro Anacortes Refinery”), experienced a catastrophic rupture of a heat exchanger in the Catalytic Reformer / Naphtha Hydrotreater unit (“the NHT unit”). The heat exchanger, known as… |
+| 32 | …The fouling inhibited heat transfer between the tube-side and shell-side process fluid, thus reducing the heat transfer efficiency… |
+| 71 | …This reduction in heat transfer both increased shell-side outlet temperatures and decreased tube-side outlet temperatures… |
 | 76 | …ing nonroutine as well as normal (routine) operating modes. The 1996 Shell Oil PHA for the NHT unit did not evaluate or identify any issues related to nonroutine hazardous work associated with the frequent NHT heat exchanger… |
+| 80 | …The operating temperature was unknown at the B and E heat exchangers, specifically as it increased significantly from heat exchanger fouling… |
 | 138 | …AZARD INVESTIGATION BOARD 126 The startup of the NHT heat exchangers was hazardous nonroutine work. Leaks routinely developed that posed hazards to workers conducting the startup activities. Shell Oil and Tesoro PHAs at the… |
+| 145 | …Fouling results in higher shell-side temperatures, and the potential for HTHA would have been most severe during higher-temperature periods… |
