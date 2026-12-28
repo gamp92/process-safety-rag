@@ -313,20 +313,24 @@ Status: **draft**, to be checked by a process engineer. Quotes are cut from the 
 ## s17 · capeco
 
 - Relevant pages: 4 → 77 (keyword rule: `tank 409|gasoline|overf|floating roof|vapor cloud`, plus every cause page)
-- Cause pages: [10, 25] → [10, 25, 35, 36, 39, 42, 46, 54, 77, 83]
+- Cause pages: [10, 25] → [10, 11, 25, 35, 36, 39, 42, 45, 46, 47, 54, 77, 83, 84]
 
 | Page | New? | Evidence |
 |---|---|---|
 | 10 |  | …ations requiring a risk assessment and multiple layers of protection to prevent overfilling a tank, are necessary to protect workers and the public. 1.5 Key Findings Physical Cause 1) During an operation to transfer gasoline… |
+| 11 | new | …Unreliable tank gauging equipment. Safety Management Systems 1) Tanks were not equipped with an independent high-level alarm system… |
 | 25 |  | …cenarios could explain the tank overflow: malfunctions with the tank’s internal floating roof, increased gasoline flow rate from the ship, and a malfunction 21 This calculated value was obtained using the tank gauging 107 acres.… |
 | 35 | new | …the same time. In addition a lack of independent safeguards contributed to the overfill. James Reason’s Swiss Cheese Model best demonstrates these systemic failures that led to the accident.50 Reason postulates that an accident… |
 | 36 | new | …sions and operational deviations.54 Figure 12: Contributing to the October 2009 overfill incident at CAPECO were multiple failures of the level control and monitoring system in addition to a lack of safeguards like a high level… |
 | 39 | new | …hat the level detection equipment remained out of service due to failure. 6.5.2 Float and Tape Gauges Prone to Failure Float and tape gauges, which the aboveground storage tank industry has used for many years, are also prone to… |
 | 42 | new | …ank filling procedures during transfer operations. See PR OSHA Section 8.8. 6.7 Lack of Additional Safeguards such as High-Level Alarms and an Automatic Overfill Prevention System The CSB found that CAPECO tanks lacked effective… |
+| 45 | new | …The lack of flow indicators coupled with various pipe diameters, the tank-switching process, and an unreliable gauging system all contributed to the overfilling of Tank 409… |
 | 46 | new | …acility Lighting On the night of the incident, operators could not see the tank overflowing or the vapor cloud forming because the lighting was insufficient. Lighting in the tank farm area was limited; therefore, operators used… |
+| 47 | new | …With both valves opened, the flow rate into the individual tanks varied, making it difficult to determine the exact filling time required… |
 | 54 | new | …truments: Level control failure due to inaccurate available volume calculation; no high-level alarm to notify ship to stop transfer or divert flow; no AOPS with ability to shut down or divert flow into tank Lack of reliable… |
 | 77 | new | …e unable to terminate receipt because they were unable to recognize they had an overfill developing. Had CAPECO been required to use a functioning independent high-level alarm and automatic overfill prevention system, surpassing… |
 | 83 | new | …operation to transfer gasoline from the vessel Cape Bruny tanker ship, gasoline overflowed from CAPECO Tank 409, resulting in a vapor cloud formation encompassing approximately 107 acres of the CAPECO tank farm. 2) The gasoline… |
+| 84 | new | …The defective level transmitter was not sending data for Tank 409 or 107 to the computer in the operator shack or to the supervisor’s office on the day of the incident… |
 
 # Blind questions
 
@@ -430,20 +434,24 @@ Relevant reports were chosen by what the reports describe, before running retrie
 
 - Description: *Jet fuel tank. Change the level gauge. Worry: an overflow happens.*
 
-**capeco**: 77 relevant pages; cause pages [10, 25, 35, 36, 39, 42, 46, 54, 77, 83]
+**capeco**: 77 relevant pages; cause pages [10, 11, 25, 35, 36, 39, 42, 45, 46, 47, 54, 77, 83, 84]
 
 | Page | Evidence |
 |---|---|
 | 10 | … 2015 10 U.S. CHEMICAL SAFETY AND HAZARD INVESTIGATION BOARD Final determined the root and systemic causes of this incident. The CSB investigators coordinated their work with the Puerto Rico Occupational Safety and Health… |
+| 11 | …Unreliable tank gauging equipment. Safety Management Systems 1) Tanks were not equipped with an independent high-level alarm system… |
 | 25 | …ulations are approximations based on the tank gauging tickets and strapping tables from CAPECO. The CSB determined nearly 200,000 gallons of gasoline,21 the equivalent of 20 fully loaded gasoline tanker trucks, rushed out of six… |
 | 35 | …or the remaining cleanup at the CAPECO site.49 6.0 INCIDENT ANALYSIS 6.1 Systemic Failure at CAPECO Led to Failure of the Overfill Prevention System The CSB determined that numerous technical and systemic failures contributed to… |
 | 36 | …n Petroleum Company Final October 2015 36 U.S. CHEMICAL SAFETY AND HAZARD INVESTIGATION BOARD Final causal factors” from various layers.53 The deficiencies or holes at each layer of protection are constantly increasing or… |
 | 39 | …ts at the facility and the extended time that the level detection equipment remained out of service due to failure. 6.5.2 Float and Tape Gauges Prone to Failure Float and tape gauges, which the aboveground storage tank industry… |
 | 42 | …hat CAPECO’s standard operating procedures only addressed activities requiring a permit to work and did not cover terminal operations. When CAPECO became a fuel storage depot, it was no longer required to follow standards that… |
+| 45 | …The lack of flow indicators coupled with various pipe diameters, the tank-switching process, and an unreliable gauging system all contributed to the overfilling of Tank 409… |
 | 46 | …ee Figure 15.) In some cases, the valve position could not be determined with a visual inspection because the rising stem valve position was hidden in the sump. (See Figure 15, center photo.) Furthermore, none of the dike valves… |
+| 47 | …With both valves opened, the flow rate into the individual tanks varied, making it difficult to determine the exact filling time required… |
 | 54 | …automated level control system under remote supervision Functionality of gauging system at incident Failed Failed Independent high level alarm Not present Present but not functioning Redundant alarms Not present Not Type of tank… |
 | 77 | …gory. CAPECO, for example, was a fully attended facility that would have fallen under Category 1. Because the level instrument did not function appropriately, operators were unable to terminate receipt because they were unable to… |
 | 83 | …their member facilities by endorsing and publicizing best industry practices. 9.0 ROOT AND SYSTEMIC CAUSES The CSB’s investigation identified the following key findings: Physical Cause 1) During an operation to transfer gasoline… |
+| 84 | …The defective level transmitter was not sending data for Tank 409 or 107 to the computer in the operator shack or to the supervisor’s office on the day of the incident… |
 
 ## b05 · tesoro-anacortes
 
