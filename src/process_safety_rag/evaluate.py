@@ -10,9 +10,13 @@ Three scores, measured separately because each one fails differently:
 - cause hit: a retrieved chunk is on a page that explains the cause,
   not one that only names the equipment.
 
-Each question also says how it was written: `seen` (with the report open)
-or `blind` (from memory, the way a new engineer would phrase it). Keyword
-search should do worse on blind ones; splitting the score shows by how much.
+Hits say whether the answer is in the top k; cause MRR (mean reciprocal rank)
+says how high: 1 / position of the first cause page, 0 if there is none.
+
+Each question also says how it was written: `seen` (with the report open),
+`blind` (from memory, the way a new engineer would phrase it) or `agent`
+(by an AI agent that saw only the equipment name). Keyword search should do
+worse on blind ones; splitting the score shows by how much.
 """
 
 import json
@@ -23,7 +27,7 @@ from typing import Protocol
 from process_safety_rag.ingest import Chunk
 
 GOLDEN_PATH = Path("evals") / "golden.jsonl"
-WRITTEN_AS = ("seen", "blind")
+WRITTEN_AS = ("seen", "blind", "agent")
 
 
 @dataclass(frozen=True)
@@ -38,7 +42,7 @@ class Expected:
 @dataclass(frozen=True)
 class Question:
     qid: str
-    written: str  # "seen" or "blind"
+    written: str  # one of WRITTEN_AS
     description: str
     expected: tuple[Expected, ...]
 
@@ -49,6 +53,7 @@ class Result:
     report_hit: bool
     page_hit: bool
     cause_hit: bool
+    cause_reciprocal_rank: float  # 1 / position of the first cause page, else 0
     retrieved: tuple[tuple[str, int], ...]  # (report_id, page) in rank order
 
 
@@ -90,11 +95,16 @@ def score_question(question: Question, retriever: Retriever, k: int = 12) -> Res
     )
     by_report = {e.report_id: e for e in question.expected}
     hits = [(by_report[r], page) for r, page in retrieved if r in by_report]
+    causes = {(e.report_id, page) for e in question.expected for page in e.cause_pages}
+    first_cause = next(
+        (rank for rank, hit in enumerate(retrieved, start=1) if hit in causes), None
+    )
     return Result(
         question=question,
         report_hit=bool(hits),
         page_hit=any(page in e.pages for e, page in hits),
-        cause_hit=any(page in e.cause_pages for e, page in hits),
+        cause_hit=first_cause is not None,
+        cause_reciprocal_rank=1 / first_cause if first_cause else 0.0,
         retrieved=retrieved,
     )
 
@@ -106,7 +116,7 @@ def evaluate(
 
 
 def summarize(results: list[Result]) -> dict[str, dict[str, float]]:
-    """Hit rates per group: all questions, then seen and blind separately."""
+    """Scores per group: all questions, then one group per way of writing."""
     groups = {"all": results}
     for written in WRITTEN_AS:
         groups[written] = [r for r in results if r.question.written == written]
@@ -118,6 +128,7 @@ def summarize(results: list[Result]) -> dict[str, dict[str, float]]:
             "report_hit": sum(r.report_hit for r in rows) / n if n else 0.0,
             "page_hit": sum(r.page_hit for r in rows) / n if n else 0.0,
             "cause_hit": sum(r.cause_hit for r in rows) / n if n else 0.0,
+            "cause_mrr": sum(r.cause_reciprocal_rank for r in rows) / n if n else 0.0,
         }
     return summary
 
@@ -128,24 +139,27 @@ def to_markdown(results: list[Result], k: int) -> str:
     lines = [
         f"# Retrieval eval (top {k})",
         "",
-        "| Group | n | Report hit | Page hit | Cause hit |",
-        "|---|---|---|---|---|",
+        "| Group | n | Report hit | Page hit | Cause hit | Cause MRR |",
+        "|---|---|---|---|---|---|",
     ]
     for name, s in summary.items():
         if not s["n"]:
             continue
         lines.append(
             f"| {name} | {s['n']} | {s['report_hit']:.0%} | {s['page_hit']:.0%} "
-            f"| {s['cause_hit']:.0%} |"
+            f"| {s['cause_hit']:.0%} | {s['cause_mrr']:.2f} |"
         )
     lines += ["", "## Per question", ""]
-    lines.append("| id | written | report | page | cause | top 3 retrieved |")
-    lines.append("|---|---|---|---|---|---|")
+    lines.append(
+        "| id | question | written | report | page | cause | top 3 retrieved |"
+    )
+    lines.append("|---|---|---|---|---|---|---|")
     mark = {True: "yes", False: "**no**"}
     for r in results:
         top = ", ".join(f"{rid} p{page}" for rid, page in r.retrieved[:3]) or "nothing"
         lines.append(
-            f"| {r.question.qid} | {r.question.written} | {mark[r.report_hit]} "
+            f"| {r.question.qid} | {r.question.description} "
+            f"| {r.question.written} | {mark[r.report_hit]} "
             f"| {mark[r.page_hit]} | {mark[r.cause_hit]} | {top} |"
         )
     return "\n".join(lines) + "\n"
