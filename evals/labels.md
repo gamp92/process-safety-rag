@@ -371,7 +371,7 @@ Relevant reports were chosen by what the reports describe, before running retrie
 | 35 | …or/air mixture inside the pipe was flammable. The flammable atmosphere inside the pipe was confined due to inside the pipe at the time of the incident is unknown. However, given the contents inside the pipe ignited, the CSB… |
 | 36 | … ensure it is free of hydrocarbon vapors. 3 Conclusions 3.1 Findings 1. Sunoco’s Hot Work procedure did not adequately state that hot work on equipment that contained or previously contained flammable material, was not permitted… |
 
-## b01 · exxonmobil-torrance, husky-superior
+## b01 · exxonmobil-torrance
 
 - Description: *Fluid catalytic cracking (FCC) unit. Change the poisoned catalyst. Worry: the new catalyst causes plugging.*
 - Equipment changed after writing (coker fractionators use no catalyst). Original: Coker fractionator. Change the poisoned catalyst. Worry: the new catalyst causes plugging.
@@ -393,27 +393,6 @@ Relevant reports were chosen by what the reports describe, before running retrie
 | 55 | …ntroduced by the procedure change. 7. Control valves typically should not be used as block valves because fluid flow through a partially open control valve can cause damage to the valve that can limit its ability to fully seal.… |
 | 56 | …was preventable; weaknesses in the ExxonMobil Torrance refinery’s process safety management program led to a hydrocarbon backflow in the FCC unit and ignition in the ESP. ExxonMobil did not develop a procedure specifically for… |
 | 66 | …nd in 2015 it took 9 minutes (see Figure A-2). This likely indicates that the fully closed SCSV was leaking both in 2012 and 2015. The leak rate in 2015 was likely faster due to the advanced erosion of the SCSV. Industry experts… |
-
-**husky-superior**: 70 relevant pages; cause pages [13, 15, 16, 17, 57, 81, 85, 115, 119, 121, 138, 144, 163, 164, 165, 168]
-
-| Page | Evidence |
-|---|---|
-| 13 | … unit shutdown, it is critical to separate air from hydrocarbons to prevent an explosive mixture, because unlike most refinery operations, an FCC unit processes both air and flammable hydrocarbons inside interconnected process… |
-| 15 | …ent systems that contributed to the incident: • Process safety information: Husky Superior Refinery did not maintain some of the FCC licensor’s critical safety technology as part of its process safety information (“PSI”) package,… |
-| 16 | …n column—was also possible. In addition, employees responsible for Husky Superior Refinery FCC unit did not discuss or appear to understand that the failure of the reactor steam barrier was a cause of the ExxonMobil Torrance… |
-| 17 | …s equipment containing flammable material, which ignited and exploded. Husky Superior Refinery also failed to ensure the integrity of its FCC unit slide valves for use during transient operation. A severely eroded slide valve… |
-| 57 | … circulation stopped, the regenerator continued to operate at a higher pressure than the reactor. Because gas flows from high to low pressure, air from the regenerator entered the reactor past the catalyst slide valves through… |
-| 81 | …bnormalities at the refinery on the morning of the incident, so the FCC unit activities were likely causing the oxygen fluctuations in the process gas system. Given the complexity of a typical refinery’s interconnected utility… |
-| 85 | …onded with slide valves or catalyst levels. One operator explained, “There is no air on that side because we just have this spent slide valve and the regen slide valve shut. So it’s just the flue gas that’s going out [...] to… |
-| 115 | …edure included warning language for recognizing a hydrocarbon reverse flow into the regenerator but did not provide guidance for steps required to correct or avoid the deviation. The following procedure excerpts describe abnormal… |
-| 119 | …re, instead of being routed to the gas concentration unit as occurred during this incident. The CSB did not find evidence that Husky Superior Refinery employees recognized how venting changes to its FCC unit shutdown procedure… |
-| 121 | …cussion of steady state conditions. The 1995 PHA team identified the following scenarios that could cause air operating conditions for the FCCU. Certain start-up, standby and emergency shutdown conditions were considered if they… |
-| 138 | …t the pressure balance, and the introduction of steam that we are able to control what and how much leaks from these valves. We do not consider the slide valve closure as the final elementa in the safety system. We require that… |
-| 144 | …ce, California had explosions occur in the FCC unit while it was shut down. Both incidents occurred due to the spent slide valve being eroded and not maintaining a catalyst barrier between the reactor and regenerator. During… |
-| 163 | …ocarbon, creating the dangerous conditions that enabled this explosion. 11. Husky Superior Refinery did not identify or control the potential explosion hazard from accumulating air within the gas concentration unit containing… |
-| 164 | …t of air was entering the main column and taken the necessary steps to prevent this incident. 18. Because Husky Superior Refinery depended on catalyst slide valves to ensure safety by keeping the air and hydrocarbon systems… |
-| 165 | …regarding the overall quality of the refinery’s operating procedures was ineffective and ultimately did not improve the quality of the FCC unit’s operating procedures enough to help prevent this incident. 28. Husky Superior… |
-| 168 | …167 Investigation Report 5.2 Cause The CSB determined that Husky Superior Refinery explosion, which occurred during the shutdown of the FCC unit, was caused by… |
 
 ## b04 · capeco
 
