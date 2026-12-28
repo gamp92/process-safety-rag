@@ -434,3 +434,243 @@ Relevant reports were chosen by what the reports describe, before running retrie
 | 80 | …The operating temperature was unknown at the B and E heat exchangers, specifically as it increased significantly from heat exchanger fouling… |
 | 138 | …AZARD INVESTIGATION BOARD 126 The startup of the NHT heat exchangers was hazardous nonroutine work. Leaks routinely developed that posed hazards to workers conducting the startup activities. Shell Oil and Tesoro PHAs at the… |
 | 145 | …Fouling results in higher shell-side temperatures, and the potential for HTHA would have been most severe during higher-temperature periods… |
+
+# Agent-written questions
+
+Written on 28 Dec 2026 by an AI agent given only the equipment name, with no access to the reports. It may still
+know public accidents from training, so these are scored as their own group, not as blind.
+Relevant reports were chosen from what the reports describe, before running retrieval. Status: **draft**.
+
+## a01 · shell-monaca, marathon-martinez
+
+- Description: *Fired heater. Swap the old burners for low-NOx ones. Worry: the flame goes out and gas builds up inside.*
+
+**shell-monaca**: 50 relevant pages; cause pages [8, 37, 38, 39, 40, 43, 44, 47, 50, 53]
+
+| Page | Evidence |
+|---|---|
+| 8 | …Without implementing available interface standards guidance, the PACO engineer who had been assigned to bring the furnace back into operation unintentionally created a hazardous flow path that allowed flammable cracked gas to ente… |
+| 37 | …The ESD switch was not used because the console operator asked the PACO engineer to close the tower-side MOV after noticing the furnace-side MOV had been mistakenly opened.… |
+| 38 | …The CSB concludes that Shell’s decision to keep the pilots lit during the coke trap cleaning made it impossible for its workers to comply with Shell’s existing furnace cold start-up procedure and Shell’s policy to control hazardou… |
+| 39 | …The CSB concludes that Shell’s policy that field operators open and close the motor-operated valves was an ineffective control to prevent an explosion because only a process control engineer could open the tower-side motor-operate… |
+| 40 | …The PACO engineer had limited process knowledge and was unable to appreciate the process hazards of commanding open the tower-side valve with the furnace-side that the in-line furnace-side valve must have already been open before… |
+| 43 | …The Shell PHA revalidation team also identified a separate cause of reverse flow of cracked gas during a furnace shutdown.… |
+| 44 | …However, Shell did not set up the furnace’s local field control panel to remove the double isolation from the furnace, thereby disabling Linde’s engineered control when the furnace was in a double- isolated state.… |
+| 47 | …(Credit: CSB) The CSB concludes that Shell’s safety instrumented system logic screen human-machine interface for the furnace motor-operated valves contributed to the incident because it was not designed to reduce the likelihood th… |
+| 50 | …(Credit: Shell, redacted by CSB) The CSB found that Shell did not provide a description, such as “Furnace-Side MOV”, “Tower-Side MOV”, or “Decoking MOV”, that is “as comprehensive as possible” as the labels shown in the example gr… |
+| 53 | …53 Investigation Report CSB Public Record 4.2 CAUSE The CSB determined that the cause of the incident was the inadvertent simultaneous opening of both motor- operated valves that were being used to isolate the furnace.… |
+
+**marathon-martinez**: 67 relevant pages; cause pages [9, 36, 40, 52, 54, 55, 56, 69, 70]
+
+| Page | Evidence |
+|---|---|
+| 9 | …(Section 4.6) CAUSE The CSB determined that the cause of the incident was overheating of the fired heater’s tubes because (1) a misaligned (open) to deficiencies in local policies and their implementation that contributed to the N… |
+| 36 | …The CSB concludes that the covered air intakes with fuel valves open on the fired heater burners in operation contributed to afterburning contact with available air at or near the convection section and ignited, causing afterburni… |
+| 40 | …The CSB concludes: • Marathon did not set Not-to-Exceed limits for the fired heater tube metal temperatures, and as a result, personnel never stopped troubleshooting efforts—and did not shut down the fired heater remotely— before… |
+| 52 | …The CSB concludes that Marathon did not ensure its operators had sufficient knowledge about safe burner operation.… |
+| 54 | …The CSB concludes that the available flame detection capability was ineffective for protecting the fired heater on the night of the incident.… |
+| 55 | …On the night of the incident, stack CO and excess oxygen monitoring data did not indicate incomplete or a significant loss of combustion.c Because no combustibles measurement was available for continual monitoring inside the contr… |
+| 56 | …The CSB concludes that while Marathon’s internal standards exceeded API RP 556 guidance in requiring some flame detection protection, inadequate engineering safeguards to prevent afterburning, such as flame detection and the avail… |
+| 69 | …While Marathon’s internal standards exceeded API RP 556 guidance in requiring some flame detection protection, inadequate engineering safeguards to prevent afterburning, such as flame detection and the availability of combustibles… |
+| 70 | …5.2 CAUSE The CSB determined that the cause of the incident was overheating of the fired heater’s tubes because (1) a misaligned (open) valve diverted a significant amount of process flow away from the fired heater; and (2) two of… |
+
+## a02 · giant-gallup
+
+- Description: *Naphtha transfer pump. Replace the worn mechanical seal with one from a different supplier. Worry: the seal leaks and catches fire.*
+
+**giant-gallup**: 10 relevant pages; cause pages [5, 6, 7, 8, 9]
+
+| Page | Evidence |
+|---|---|
+| 5 | …Giant’s mechanical integrity pro- gram did not effectively prevent these repeated failures of the pump seals.… |
+| 6 | …The failure of the seals is not typically caused by corrosion of the seal faces, but by the scoring/ero- sion (galling) of the seal faces from a solid fouling material.… |
+| 7 | …Giant management did not investi- gate why excessive iron fluoride generation in the process caused the mechanical seals on the alkylate recirculation pumps to fail repeat- edly.… |
+| 8 | …Both the plant operator who at- tached the locks and the mechanics who removed the pump mistakenly believed the suction valve had been closed, in part because the valve wrench was perpendicular to the normal pipe flow.… |
+| 9 | …9 Technically, the wrench was not in- tended to indicate valve position be- cause the valve was equipped with the position indicator, which was lo- cated on the valve stem.… |
+
+## a03 · motiva-delaware-city
+
+- Description: *Sulfuric acid tank. Patch a thin spot on the wall by welding. Worry: there is still hydrogen inside when we start welding.*
+
+**motiva-delaware-city**: 73 relevant pages; cause pages [13, 16, 17, 18, 19, 48, 49, 58, 59, 60, 63, 64, 65, 66, 74, 75]
+
+| Page | Evidence |
+|---|---|
+| 13 | …To guard against this hazard, Motiva installed a carbon dioxide (CO2) inerting system3 and a conservation vent4 with flame arrestor.5 However, the system was poorly designed and did not provide enough CO2 flow to prevent the forma… |
+| 16 | …Management did not consider the leaks in tank 393 to constitute an imminent hazard to safety or the environment.… |
+| 17 | …16 n Sizing of inerting flow requirements for normal and upset conditions was inadequate, and the CO2 gas flow was insufficient to maintain a nonflammable atmosphere in the tank.… |
+| 18 | …Because of the holes in the tank and an ineffective inerting system, tank 393 exhibited severe localized corrosion beyond that considered normal in concentrated H2SO4 service.… |
+| 19 | …n Management failed to recognize the imminent hazard posed by the holes in tank 393 and did not promptly initiate repairs or take the tank out of service.… |
+| 48 | …Although carbonic acid has a much lower corrosion rate than diluted H2SO4, it would still have contributed to acceler- ated corrosion, especially in the vapor space of the tank.… |
+| 49 | …48 3.1.3 Generation of Flammable Atmosphere The Encyclopedia of Chemical Processing and Design states that because of the possible formation of a hydrocarbon layer in the spent acid, “a [spent sulfuric acid] storage tank should be… |
+| 58 | …57 However, CSB investigators determined that the checklist did not adequately address the hazards of changing atmospheric storage tanks from fresh to spent acid service, thus introducing flammable material into the tanks.… |
+| 59 | …3.4 Management Practices–Tank 393 3.4.1 Lack of Recognition of Imminent Hazard Potential Motiva management personnel did not recognize the imminent danger that tank 393 presented to people and the environment.… |
+| 60 | …59 It was believed that the tank inerting system was working properly and would prevent the accumulation of a flammable atmosphere in the tank vapor space.… |
+| 63 | …On at least two other occasions, they arrived at the job site but did not work because unit operators were unable to approve a hot work permit: n Once because of high SO2 levels in the work area.… |
+| 64 | …As the volume of vapors expanded, the temperature rise also increased the likelihood of flammable vapors being released from the tank and contacted by sparks from the hot work.… |
+| 65 | …The hole came from a nozzle that fell off because it was corroded so bad.… |
+| 66 | …However, several MSDSs from refiners contain the following flammability data: n “Hydrocarbons in the acid may burn and flammable hydrocarbon gases may accumulate in the headspaces of tanks, truck trailers, and railcars.” n “OSHA F… |
+| 74 | …n Management failed to recognize the imminent hazard posed by the holes in tank 393 and did not promptly initiate repairs or take the tank out of service 2.… |
+| 75 | …74 n After authorizing the hot work, Motiva management did not institute adequate precautions to ensure worker safety, such as continuous monitoring.… |
+
+## a04 · synthron-morganton, morton-paterson, t2-jacksonville
+
+- Description: *Batch reactor. Make bigger batches with the same cooling. Worry: it heats up faster than we can cool it.*
+
+**synthron-morganton**: 13 relevant pages; cause pages [2, 5, 6, 7, 8, 9, 10, 11]
+
+| Page | Evidence |
+|---|---|
+| 2 | …This more than doubled the rate of energy release in the reactor, exceeding the cooling capacity of the reactor condenser and causing a runaway reaction.… |
+| 5 | …3.0 Incident Analysis The CSB investigators determined that the key factors leading to this incident included ¾ a lack of hazard recognition, ¾ poorly documented process safety information, ¾ ineffective control of product recipe… |
+| 6 | …No formal hazard review (also known as a process hazard analysis, or PHA) was conducted to address “What could go wrong?” during reactor operations.7 Furthermore, most of the management and operations personnel at Synthron had bee… |
+| 7 | …The condenser’s cooling capacity was not documented, nor could the cooling load placed on the condenser be determined with the available instrumentation.… |
+| 8 | …Synthron: ¾ increased the total amount of monomer to be charged to the reactor by 12 percent.… |
+| 9 | …Reaction calorimetry heating curves for standard (lower) and modified (upper) recipes The lower curve shows the heat release rate (thermal power) versus time for the standard recipe, while the upper curve shows the heat release ra… |
+| 10 | …Long-standing practice at the facility was to then close the manway and secure it using only four of the 18 clamps specified by the manufacturer (Figure 5).17 The risk posed by this practice had not been recognized because the rea… |
+| 11 | …Damaged manway gasket, showing vapor release path 3.6 Process Equipment Fouling Synthron failed to establish procedures to maintain the performance of the M1 condenser, an inclined shell-and-tube heat exchanger essential to safe o… |
+
+**morton-paterson**: 62 relevant pages; cause pages [6, 8, 46, 47, 48, 49, 50, 51, 60, 61]
+
+| Page | Evidence |
+|---|---|
+| 6 | …decomposition reaction causing an explosion, which blew the hatch off the kettle and allowed the release of the kettle contents.… |
+| 8 | …Morton did not take into account that this change resulted in a potentially more thermally hazardous operation.5 The heat output from a semi-batch process is easier to control than is that from a batch process.… |
+| 46 | …As a result of not recognizing the potential for a runaway reaction, the PHA team did not consider the need for additional safeguards, such as the ones Hounslow recommended in the 1989 process review memo.… |
+| 47 | …Quenching with water may not have been appropriate given the fact that the process was being run above the boiling point of water (condenser and relief vents would have had to be sized to safely handle the water vapor generated as… |
+| 48 | …cooling inadequate to control temp” during a specified temperature hold at 108 to 110°C.… |
+| 49 | …However, the operators did not always record high temperatures on the batch sheets and they did not verbally inform supervisors of the temperature excursions when they were able to regain control of a batch.… |
+| 50 | …They did not apply cooling water until the batch reached a temperature of 100 to 110°C.… |
+| 51 | …The immediate cause of the incident highlights the dangerous circumstances under which the operators were instructed to run the Yellow 96 process: G The batch sheet provided incomplete information on how much heating the batch req… |
+| 60 | …Not addressing these hazards resulted in the following design, operational, and training deficiencies: G The kettle cooling system could not safely control the exothermic Yellow 96 synthesis reaction.… |
+| 61 | …Process safety information provided to plant operations personnel and the process hazard analysis team did not warn them of the potential for a dangerous runaway chemical reaction.… |
+
+**t2-jacksonville**: 39 relevant pages; cause pages [9, 10, 31, 32, 33, 34, 35, 36, 47, 48]
+
+| Page | Evidence |
+|---|---|
+| 9 | …The CSB identified the following root cause: T2 did not recognize the runaway reaction hazard associated with the MCMT it was producing.… |
+| 10 | …The cooling system employed by T2 was susceptible to single-point failures due to a lack of design redundancy.… |
+| 31 | …Runaway chemical reactions are extremely dangerous, but their causes are well documented.21 The CSB evaluated possible causes of the runaway reaction, including  cross-contamination of the reactor,  contamination of raw material… |
+| 32 | …The CSB determined insufficient cooling to be the only credible cause for this incident, which is consistent with witness statements that the process operator reported a cooling problem shortly before the explosion.… |
+| 33 | …Although a control system malfunction or operator error might also contribute to insufficient reactor cooling, there is no evidence to indicate that either of these occurred.… |
+| 34 | …All three steps of the MCMT process involved toxicity, flammability, or reactivity hazards.… |
+| 35 | …PHAs for batch reactor systems should evaluate potential process deviations and equipment malfunctions, including agitator failure, loss of cooling, contamination, and mischarging feed stocks, all of which are common causes of run… |
+| 36 | …When the MCMT process yielded unexpected results in early batches, T2 did not halt production, investigate causes, and redesign the process.… |
+| 47 | …The reactor cooling system lacked design redundancy and was susceptible to single-point failure.… |
+| 48 | …Board Voting Copy September 15, 2009 40 9.0 Root and Contributing Causes 9.1 Root Cause T2 did not recognize the runaway reaction hazard associated with the MCMT it was producing.… |
+
+## a05 · dpc-festus, dupont-belle
+
+- Description: *Chlorine unloading hose. Buy the hoses from a cheaper supplier. Worry: the hose is the wrong material and bursts while unloading.*
+
+**dpc-festus**: 43 relevant pages; cause pages [11, 12, 40, 41, 46, 47, 48, 49, 71]
+
+| Page | Evidence |
+|---|---|
+| 11 | …Chemical Safety and Hazard Investigation Board (CSB) determined that the ruptured hose was constructed of stainless-steel braid rather than Hastelloy C, the failure of a chlorine transfer hose (CTH) connecting a tank car to the fa… |
+| 12 | …In addition, the following factors were contributing causes: • The hose identification system of CTH manufacturers is inadequate to provide continuous positive identification of similar-looking structural braiding materials of con… |
+| 40 | …Thus, CSB concludes that the hose ruptured because its stainless-steel structural braiding was inappropriate for chlorine transfer.… |
+| 41 | …CSB concludes that corrosion of the 316L braid layer weakened the structural integrity of the hose.… |
+| 46 | …Two of the hoses were put into service on June 15 at tank car station #3, and the third hose was put into service at station #1 on July 26.17 The hose at station #3 that initiated the chlorine release failed after 59 days in servi… |
+| 47 | …DPC Festus 05-30-03 47 chlorine molecules from the Teflon inner liner—caused the stainless-steel braid layer to corrode, lose structural integrity, and eventually fail.… |
+| 48 | …These findings lead CSB to conclude that Branham sent the incorrect hose to DPC.… |
+| 49 | …Thus, CSB concludes that DPC had no procedure in place to verify that the chlorine transfer hose was constructed of the correct material prior to placing it into hazardous materials service.… |
+| 71 | …DPC relied on information from the supplier to verify that the chlorine transfer hose met required specifications; the lack of an internal QA management system, including verification of braid material, allowed the incorrect hose… |
+
+**dupont-belle**: 57 relevant pages; cause pages [61, 63, 64, 66, 68, 69, 70, 71, 74, 80, 98, 99]
+
+| Page | Evidence |
+|---|---|
+| 61 | …Their failure was associated with corrosion that developed in approximately the same location on hoses used to transfer phosgene from the riverside and hillside cylinders.… |
+| 63 | …of the isolated liquid phosgene, caused the hose to fail catastrophically.… |
+| 64 | …Table 2 shows the change-out frequency of the phosgene hoses in the SLM unit and the periods when SLM did not run processes using phosgene.… |
+| 66 | …No back-up layer of protection, such as a weekly critical equipment maintenance check sheet or an inspection tag, ensured that the hoses were changed at the pre-determined frequency.… |
+| 68 | …Final Report September 2011 68 Operators told the CSB investigators that they had never seen a phosgene stainless steel hose braid corroded to the point of separation.… |
+| 69 | …Flexible hoses for phosgene service as listed in the DuPont P3H Standard: Flexible Chemical Hose for Highly Toxic Services The Belle facility did not use any of the P3H specified hoses and configurations; instead, it used a flexib… |
+| 70 | …46 An expert from DuPont corporate told Belle that the discoloration was not a problem: covered Teflon hose because of discoloration and gradual deterioration of the Monel.” Reports from La Porte that Monel braided hoses were corr… |
+| 71 | …The phosgene hose replacement frequency at Belle is defined in DuPont’s Phosgene Hose Assembly Procedure: “Due to the extremely hazardous nature of phosgene the hose assemblies are replaced every 2 by its P3H Standard or by a DuPo… |
+| 74 | …When the team evaluated the phosgene vaporizer, it considered corrosion potential when stainless steel is exposed to phosgene and water, but did not apply those factors to the cylinder transfer hoses.… |
+| 80 | …Consequently, the Belle plant continued to use a hose for phosgene service that the company standard did not recommend.… |
+| 98 | …Final Report September 2011 98 • engineering and administrative controls applicable to the hazards and their interrelationships such as appropriate application of detection methodologies to provide early warning of releases • cons… |
+| 99 | …DuPont did not perform an MOC review for the changes to the maintenance system that handled the phosgene hose replacements on the SLM unit.… |
+
+## a06 · pemex-deer-park, lyondellbasell-la-porte
+
+- Description: *Valve on the hydrogen sulfide line. Take it out to fix a stuck stem. Worry: gas is still trapped in the line when we open it.*
+
+**pemex-deer-park**: 54 relevant pages; cause pages [8, 28, 30, 31, 32, 34, 36, 47, 54, 55, 59, 63]
+
+| Page | Evidence |
+|---|---|
+| 8 | …(Section 3.4) CAUSE The CSB determined that the cause of the incident was the opening of incorrect equipment, which released pressurized hydrogen sulfide.… |
+| 28 | …The CSB concludes that PEMEX Deer Park’s job aids—a written list and a process sketch—were insufficient in directing the Repcon workers to the needed to locate blinds by other means, such as equipment identifiers that were poorly… |
+| 30 | …Because the Repcon boilermakers were familiar with the flange-locking devices, however, they depended on them as equipment identifiers in the absence of a more effective equipment marking system.… |
+| 31 | …The CSB concludes that PEMEX Deer Park’s inconsistent and uncontrolled blind tag identification system during the Amine Unit’s maintenance did not give a clear indication of what equipment was to be opened.… |
+| 32 | …ARU6 Blind 407 piping flange with markings circled in white (left).… |
+| 34 | …However, the boilermakers did not consider the locked-out block valve or the ARU7 spectacle blind position because they were not looking for them.… |
+| 36 | …Because the boilermakers were not looking for locked-out valves or spectacle blind positions, the flange-locking device directed them to work on the ARU7 piping.… |
+| 47 | …The CSB concludes that PEMEX Deer Park issued a work permit to Repcon that covered removing blinds with different hazards, even though its procedures prohibited the practice.… |
+| 54 | …As a result, the Repcon boilermakers were unaware of the hazards in the Amine Unit while removing blinds from the equipment.… |
+| 55 | …The CSB concludes that the Repcon boilermakers believed they were working in a shutdown unit with pre- determined safeguards, which led to them being unaware of the hydrogen sulfide hazard within the partially operating Amine Unit… |
+| 59 | …59 Investigation Report The CSB concludes that PEMEX Deer Park did not have a robust conduct of operations practice, as shown by the frequent discrepancies between established procedures and the actions by engineering and operatio… |
+| 63 | …4.2 CAUSE The CSB determined that the cause of the incident was the opening of incorrect equipment, which released pressurized hydrogen sulfide.… |
+
+**lyondellbasell-la-porte**: 24 relevant pages; cause pages [6, 24, 26, 27, 28, 29]
+
+| Page | Evidence |
+|---|---|
+| 6 | …In addition, neither LyondellBasell nor Turn2 trained the work crew on the steps necessary to remove the actuator, and LyondellBasell did not adequately assess the potential risk of exposing the contract crew to hazardous chemical… |
+| 24 | …The CSB concludes that had the LyondellBasell plug valve pressure-retaining bolts been clearly identified (such as through paint markings or a warning label or sign), the work crew might have removed only the bolts securing the ac… |
+| 26 | …I think that would have been pretty helpful.” The CSB concludes that LyondellBasell failed to provide the Turn2 work crew with a written procedure and allowed the work to be done without LyondellBasell’s oversight because of the p… |
+| 27 | …376].” The CSB concludes that LyondellBasell did not sufficiently determine that the contractors performing the work were competent, adequately trained, or qualified to perform the actuator removal, and LyondellBasell did not prov… |
+| 28 | …LyondellBasell failed to provide the Turn2 work crew with a written procedure and allowed the work to be done without LyondellBasell’s oversight because of the perceived simplicity of the actuator removal, as well as representatio… |
+| 29 | …28 Investigation Report Contributing to the incident was a plug valve design that did not include sufficient design features to prevent the inadvertent removal of pressure-retaining valve components, the lack of procedures to cond… |
+
+## a07 · biolab-conyers-2024, biolab-2020, west-fertilizer
+
+- Description: *Solid chemicals warehouse. Store a new oxidizer in the empty bays. Worry: it ends up next to something it reacts with.*
+
+**biolab-conyers-2024**: 118 relevant pages; cause pages [11, 69, 81, 83, 84, 88, 124]
+
+| Page | Evidence |
+|---|---|
+| 11 | …(Section 4.5) CAUSE The CSB determined that the cause of the incident was a corroded sprinkler system component that failed, allowing water to contact the stored pool-treatment chemicals (chlorinated isocyanurates) inside the ware… |
+| 69 | …3.2 REACTION BYPRODUCTS OF CHLORINATED ISOCYANURATES Although Bio-Lab Conyers managed the chlorinated isocyanurates stored in its warehouse solely based on their water was applied, a sprinkler system component failure represents t… |
+| 81 | …third-party facilities that manufacture and/or store bulk pool-treatment chemicals, including but not limited to chlorinated isocyanurates and BCDMH, to ensure compliance with NFPA 400 Hazardous Materials Code and NFPA 13 Standard… |
+| 83 | …The CSB concludes that Bio-Lab Conyers and KIK were not compliant with NFPA standards for the storage and handling of hazardous materials in corrosive environments within the Plant 12 Storage Warehouse.… |
+| 84 | …The CSB concludes that the Bio-Lab Conyers Plant 12 Storage Warehouse’s ventilation system was inadequate to remove the corrosive vapors generated by the large quantities of corrosive oxidizers stored in the building.… |
+| 88 | …The corroded heads failed, allowing water to leak onto the super sacks containing the oxidizer, resulting in off-gassing, decomposition reactions, and fires, and • Had the Bio-Lab Conyers Plant 12 Storage Warehouse been designed t… |
+| 124 | …5.2 CAUSE The CSB determined that the cause of the incident was a corroded sprinkler system component that failed, allowing water to contact the stored pool-treatment chemicals (chlorinated isocyanurates) inside the warehouse, ini… |
+
+**biolab-2020**: 39 relevant pages; cause pages [8, 35, 37, 43, 44, 61]
+
+| Page | Evidence |
+|---|---|
+| 8 | …Contributing to the incident were Bio- Lab’s inadequate preparation for extreme weather and Bio-Lab’s deficient process hazard analysis action item management system.… |
+| 35 | …Pre-hurricane Actions (Before hurricane season starts) Phase I Actions (50 hours before 39 mph winds are expected in the area) Phase II Actions (36 hours before 39 mph winds are expected in the area) • Check doors • Secure or remo… |
+| 37 | …The CSB also concludes that had Bio-Lab adhered to the guidance published in the CCPS Monograph Assessment of and Planning for Natural Hazards, it would have identified that the buildings housing water-reactive TCCA-based formulat… |
+| 43 | …42 Investigation Report In addition, there is no evidence that Bio-Lab conducted a PHA of the storage of TCCA-based formulation in Plant 4 to assess possible hazards or risks during extreme weather conditions.… |
+| 44 | …The CSB concludes that conducting PHAs on all TCCA-based formulation processes and storage facilities every five years following the CCPS Guidelines for Risk Based Process Safety elements and OSHA PSM Standard requirements, could… |
+| 61 | …This could have led to Bio-Lab implementing controls to prevent the TCCA-based formulation from being exposed to hurricane rainwater, which could have prevented the incident.… |
+
+**west-fertilizer**: 169 relevant pages; cause pages [16, 105, 175, 243]
+
+| Page | Evidence |
+|---|---|
+| 16 | …The CSB investigated the factors that contributed to the detonation of FGAN.… |
+| 105 | …Because of the lack of scientific literature to show that alternative formulations of bulk FGAN can resist detonation in fires, CSB concludes that FGAN detonations can currently best be avoided through better compliance with stora… |
+| 175 | …In the case of the WFC incident, the wood-constructed bins were made of combustible materials and likely facilitated the spread of a fire between storage bins.… |
+| 243 | …The presence of combustible materials used for construction of the facility and the fertilizer grade ammonium nitrate (FGAN) storage bins, in addition to the West Fertilizer Company (WFC) practice of storing combustibles near the… |
+
+## a08 · goodyear-houston
+
+- Description: *Ammonia heat exchanger. Clean the plugged tubes with high-pressure water. Worry: we damage a thin tube and ammonia leaks after restart.*
+
+**goodyear-houston**: 8 relevant pages; cause pages [6, 7, 8]
+
+| Page | Evidence |
+|---|---|
+| 6 | …Operators used the lockout/tagout procedures to manage the work on the heat exchanger rupture completed, operators reported that maintenance personnel did not always obtain production operators’ signatures as required.… |
+| 7 | …Because the over-pressure protection remained isolated, the internal pressure increased until the heat exchanger suddenly and catastrophically ruptured.… |
+| 8 | …on June 10, the primary over- pressure protection for the heat exchanger remained isolated until the heat exchanger ruptured at about 7:30 a.m.… |

@@ -8,7 +8,8 @@
  "labels": "draft"}
 ```
 
-- `written`: `seen` (written with the report open) or `blind` (written from memory, without the report).
+- `written`: `seen` (written with the report open), `blind` (written from memory by the author, without the report)
+  or `agent` (written by an AI agent that saw only the equipment name; it may know public accidents from training).
 - `pages` and `cause_pages` are PDF page numbers (the viewer's page, not the number printed on the page).
 - `labels`: `draft` until a process engineer has checked them, then `reviewed`.
 
