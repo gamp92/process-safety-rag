@@ -150,13 +150,16 @@ def to_markdown(results: list[Result], k: int) -> str:
             f"| {s['cause_hit']:.0%} | {s['cause_mrr']:.2f} |"
         )
     lines += ["", "## Per question", ""]
-    lines.append("| id | written | report | page | cause | top 3 retrieved |")
-    lines.append("|---|---|---|---|---|---|")
+    lines.append(
+        "| id | question | written | report | page | cause | top 3 retrieved |"
+    )
+    lines.append("|---|---|---|---|---|---|---|")
     mark = {True: "yes", False: "**no**"}
     for r in results:
         top = ", ".join(f"{rid} p{page}" for rid, page in r.retrieved[:3]) or "nothing"
         lines.append(
-            f"| {r.question.qid} | {r.question.written} | {mark[r.report_hit]} "
+            f"| {r.question.qid} | {r.question.description} "
+            f"| {r.question.written} | {mark[r.report_hit]} "
             f"| {mark[r.page_hit]} | {mark[r.cause_hit]} | {top} |"
         )
     return "\n".join(lines) + "\n"

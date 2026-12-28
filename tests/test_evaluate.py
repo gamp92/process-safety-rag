@@ -71,7 +71,9 @@ def test_summary_splits_seen_and_blind():
     assert s["all"]["n"] == 3
     assert s["seen"]["report_hit"] == 1.0
     assert s["blind"]["report_hit"] == 0.5
-    assert "**no**" in to_markdown(results, 12)
+    report = to_markdown(results, 12)
+    assert "**no**" in report
+    assert "raffinate splitter startup" in report
 
 
 def write_golden(tmp_path, row: dict):
