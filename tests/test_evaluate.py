@@ -54,6 +54,15 @@ def test_hits_beyond_k_do_not_count():
     assert not r.report_hit
 
 
+def test_cause_rank_uses_the_first_cause_page_and_is_zero_on_a_miss():
+    hits = [("other", 21), ("bp-texas-city", 20), ("bp-texas-city", 21)]
+    [found] = evaluate([question()], FakeRetriever(hits))
+    [missed] = evaluate([question()], FakeRetriever(hits[:2]))
+    assert found.cause_reciprocal_rank == pytest.approx(1 / 3)
+    assert missed.cause_reciprocal_rank == 0.0
+    assert summarize([found, missed])["all"]["cause_mrr"] == pytest.approx(1 / 6)
+
+
 def test_summary_splits_seen_and_blind():
     results = evaluate(
         [question("seen"), question("blind")], FakeRetriever([("bp-texas-city", 21)])
