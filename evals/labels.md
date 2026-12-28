@@ -313,12 +313,11 @@ Status: **draft**, to be checked by a process engineer. Quotes are cut from the 
 ## s17 · capeco
 
 - Relevant pages: 4 → 77 (keyword rule: `tank 409|gasoline|overf|floating roof|vapor cloud`, plus every cause page)
-- Cause pages: [10, 25] → [10, 23, 25, 35, 36, 39, 42, 46, 54, 77, 83]
+- Cause pages: [10, 25] → [10, 25, 35, 36, 39, 42, 46, 54, 77, 83]
 
 | Page | New? | Evidence |
 |---|---|---|
 | 10 |  | …ations requiring a risk assessment and multiple layers of protection to prevent overfilling a tank, are necessary to protect workers and the public. 1.5 Key Findings Physical Cause 1) During an operation to transfer gasoline… |
-| 23 | new | …t it would have been impossible for the operators and supervisor to observe the overflowing vents of Tank 409 because they were located a significant distance from the tank and at a lower elevation.. 20 Puerto Rico Seismic… |
 | 25 |  | …cenarios could explain the tank overflow: malfunctions with the tank’s internal floating roof, increased gasoline flow rate from the ship, and a malfunction 21 This calculated value was obtained using the tank gauging 107 acres.… |
 | 35 | new | …the same time. In addition a lack of independent safeguards contributed to the overfill. James Reason’s Swiss Cheese Model best demonstrates these systemic failures that led to the accident.50 Reason postulates that an accident… |
 | 36 | new | …sions and operational deviations.54 Figure 12: Contributing to the October 2009 overfill incident at CAPECO were multiple failures of the level control and monitoring system in addition to a lack of safeguards like a high level… |
@@ -431,12 +430,11 @@ Relevant reports were chosen by what the reports describe, before running retrie
 
 - Description: *Jet fuel tank. Change the level gauge. Worry: an overflow happens.*
 
-**capeco**: 77 relevant pages; cause pages [10, 23, 25, 35, 36, 39, 42, 46, 54, 77, 83]
+**capeco**: 77 relevant pages; cause pages [10, 25, 35, 36, 39, 42, 46, 54, 77, 83]
 
 | Page | Evidence |
 |---|---|
 | 10 | … 2015 10 U.S. CHEMICAL SAFETY AND HAZARD INVESTIGATION BOARD Final determined the root and systemic causes of this incident. The CSB investigators coordinated their work with the Puerto Rico Occupational Safety and Health… |
-| 23 | …ree feet above the ground but could not hear or see gasoline overflowing from the vents on Tank 409 due to lack of lighting and the topography of the tank farm.19 As of illumination, they observed a white fog approximately three… |
 | 25 | …ulations are approximations based on the tank gauging tickets and strapping tables from CAPECO. The CSB determined nearly 200,000 gallons of gasoline,21 the equivalent of 20 fully loaded gasoline tanker trucks, rushed out of six… |
 | 35 | …or the remaining cleanup at the CAPECO site.49 6.0 INCIDENT ANALYSIS 6.1 Systemic Failure at CAPECO Led to Failure of the Overfill Prevention System The CSB determined that numerous technical and systemic failures contributed to… |
 | 36 | …n Petroleum Company Final October 2015 36 U.S. CHEMICAL SAFETY AND HAZARD INVESTIGATION BOARD Final causal factors” from various layers.53 The deficiencies or holes at each layer of protection are constantly increasing or… |
