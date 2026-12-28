@@ -415,21 +415,6 @@ Relevant reports were chosen by what the reports describe, before running retrie
 | 165 | …regarding the overall quality of the refinery’s operating procedures was ineffective and ultimately did not improve the quality of the FCC unit’s operating procedures enough to help prevent this incident. 28. Husky Superior… |
 | 168 | …167 Investigation Report 5.2 Cause The CSB determined that Husky Superior Refinery explosion, which occurred during the shutdown of the FCC unit, was caused by… |
 
-## b02 · tosco-avon
-
-- Description: *Atmospheric tower. Change the trays in the middle zone. Worry: the temperature profile changes.*
-- Equipment changed after writing (trays are in the tower, not the preheater). Original: Atmospheric tower preheater. Change the trays in the middle zone. Worry: the temperature profile changes.
-
-**tosco-avon**: 45 relevant pages; cause pages [17, 52, 53, 54, 56]
-
-| Page | Evidence |
-|---|---|
-| 17 | …ment was aware that opera- tional problems would increase corrosion rates in the naphtha line, they did not take timely corrective actions to prevent plug- ging and excessive corrosion in the piping. ES.6 Recommendations Tosco… |
-| 52 | …50 Following the incident, Cal/OSHA commissioned a metallurgical analysis of the failed piping and components. It was determined that the bypass valve was eroded to such an extent thatwhen closedit leaked (Figure 7) at… |
-| 53 | …51 crude feed. The combination of corrosive salts and water in the naphtha piping led to excessive accelerated oxidation, which produced the original leak as well as the plugging in the piping and erosion/corrosion in the… |
-| 54 | …52 MOC review of changes in the feedstocks contributed to causing excessive rates of corrosion in the naphtha piping. In addition, management did not conduct an MOC review for the process change of… |
-| 56 | … hazardous work activities. I Inconsistent use of MOC reviews for process changes. 4.2 Contributing Causes 1. Tosco Avon refinery management did not conduct an MOC review of operational changes that led to excessive corrosion… |
-
 ## b04 · capeco
 
 - Description: *Jet fuel tank. Change the level gauge. Worry: an overflow happens.*

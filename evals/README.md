@@ -33,3 +33,9 @@ Not a cause page: general background or definitions, industry literature and oth
 recommendations, lessons learned, post-incident changes, and pages that only describe consequences.
 
 Every cause page and a short quote that justifies it are in `labels.md`.
+
+## Questions with no match
+
+`no_match.jsonl` holds questions for which none of the 50 reports describes a similar incident.
+They are not scored by `psr eval`; they are kept to test later that the brief says it found nothing
+instead of forcing a weak match.
