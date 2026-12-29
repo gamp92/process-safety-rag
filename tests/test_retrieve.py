@@ -77,3 +77,11 @@ def test_load_skips_comments_and_blank_lines(tmp_path):
 
 def test_committed_synonym_file_loads():
     assert Synonyms.load().patterns
+
+
+def test_plurals_match_the_singular_term():
+    synonyms = Synonyms([["heat exchanger", "cooler"]])
+    assert synonyms.expand([], "brazed heat exchangers and two coolers") == [
+        "syn0",
+        "syn0",
+    ]

@@ -78,11 +78,15 @@ class Synonyms:
         self.patterns = []
         for n, terms in enumerate(groups):
             # Longest first, so "pressure relief valve" is not also counted as "relief valve".
+            # An optional "s"/"es" lets "heat exchangers" match "heat exchanger".
             alternatives = "|".join(
                 re.escape(t.lower()) for t in sorted(terms, key=len, reverse=True)
             )
             self.patterns.append(
-                (re.compile(rf"(?<![a-z0-9])(?:{alternatives})(?![a-z0-9])"), f"syn{n}")
+                (
+                    re.compile(rf"(?<![a-z0-9])(?:{alternatives})(?:e?s)?(?![a-z0-9])"),
+                    f"syn{n}",
+                )
             )
 
     @classmethod
