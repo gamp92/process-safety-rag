@@ -74,6 +74,7 @@ def test_summary_splits_seen_and_blind():
     report = to_markdown(results, 12)
     assert "**no**" in report
     assert "raffinate splitter startup" in report
+    assert "| 1 | bp-texas-city 21 | bp-texas-city p21 |" in report
 
 
 def write_golden(tmp_path, row: dict):
