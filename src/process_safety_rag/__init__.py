@@ -23,6 +23,11 @@ def main(argv: list[str] | None = None) -> None:
     evals.add_argument(
         "--out", type=Path, help="also save the report to this Markdown file"
     )
+    evals.add_argument(
+        "--synonyms",
+        action="store_true",
+        help="expand terms with the groups in data/synonyms.csv",
+    )
     args = parser.parse_args(argv)
 
     # Imports inside each branch: `psr download` should not need pypdf or the API key.
@@ -67,13 +72,14 @@ def main(argv: list[str] | None = None) -> None:
     elif args.command == "eval":
         from process_safety_rag.evaluate import evaluate, load_golden, to_markdown
         from process_safety_rag.ingest import CHUNKS_PATH, load_chunks
-        from process_safety_rag.retrieve import BM25Index
+        from process_safety_rag.retrieve import BM25Index, Synonyms
 
         if not CHUNKS_PATH.exists():
             parser.exit(
                 1, "No chunks yet: run `psr download` and `psr ingest` first.\n"
             )
-        results = evaluate(load_golden(), BM25Index(load_chunks()), k=args.k)
+        synonyms = Synonyms.load() if args.synonyms else None
+        results = evaluate(load_golden(), BM25Index(load_chunks(), synonyms), k=args.k)
         doc = to_markdown(results, args.k)
         print(doc)
         if args.out:
