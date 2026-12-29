@@ -1,13 +1,14 @@
-"""Baseline retrieval: BM25 keyword search, standard library only.
+"""Retrieval: BM25 keyword search, and its fusion with other rankings.
 
-Deliberately simple. Week 2 measures it with a golden set and compares it
-with embeddings; a baseline you can explain beats a fancy one you can't measure.
+BM25 is the baseline, standard library only. `HybridIndex` merges it with
+semantic search (embed.py). `psr eval` measures each one on the golden set.
 """
 
 import math
 import re
 from collections import Counter
 from pathlib import Path
+from typing import Protocol
 
 from process_safety_rag.catalog import DATA_DIR
 from process_safety_rag.ingest import Chunk
@@ -16,6 +17,7 @@ SYNONYMS_PATH = DATA_DIR / "synonyms.csv"
 
 K1 = 1.5  # how fast repeated words stop adding score
 B = 0.75  # how much long chunks are penalised
+RRF_K = 60  # standard value from the RRF paper; not tuned on our golden set
 
 STOPWORDS = frozenset(
     [
@@ -63,6 +65,33 @@ def tokenize(text: str) -> list[str]:
         for t in re.findall(r"[a-z0-9]+", text.lower())
         if t not in STOPWORDS and len(t) > 1
     ]
+
+
+def cap_per_report(
+    chunks: list[Chunk], ranking: list[tuple[int, float]], k: int, max_per_report: int
+) -> list[tuple[Chunk, float]]:
+    """First k chunks of a ranking, at most `max_per_report` from one report.
+
+    The per-report cap keeps one long report from crowding out the
+    other similar incidents a HAZOP team needs to see.
+    """
+    results: list[tuple[Chunk, float]] = []
+    per_report: Counter[str] = Counter()
+    for i, score in ranking:
+        if len(results) == k:
+            break
+        chunk = chunks[i]
+        if per_report[chunk.report_id] >= max_per_report:
+            continue
+        per_report[chunk.report_id] += 1
+        results.append((chunk, score))
+    return results
+
+
+class Ranker(Protocol):
+    chunks: list[Chunk]
+
+    def rank(self, query: str) -> list[tuple[int, float]]: ...
 
 
 class Synonyms:
@@ -133,25 +162,39 @@ class BM25Index:
             if t in tf
         )
 
+    def rank(self, query: str) -> list[tuple[int, float]]:
+        """Every chunk that shares a word with the query, best first."""
+        # Sorted, so float sums (and ties) do not depend on set order.
+        terms = sorted(set(self._tokens(query)))
+        scored = [(self.score(terms, i), i) for i in range(len(self.chunks))]
+        scored.sort(reverse=True)
+        return [(i, s) for s, i in scored if s > 0]
+
     def search(
         self, query: str, k: int = 12, max_per_report: int = 3
     ) -> list[tuple[Chunk, float]]:
-        """Top-k chunks for the query, at most `max_per_report` from one report.
+        return cap_per_report(self.chunks, self.rank(query), k, max_per_report)
 
-        The per-report cap keeps one long report from crowding out the
-        other similar incidents a HAZOP team needs to see.
-        """
-        terms = list(set(self._tokens(query)))
-        scored = [(self.score(terms, i), i) for i in range(len(self.chunks))]
-        scored.sort(reverse=True)
-        results: list[tuple[Chunk, float]] = []
-        per_report: Counter[str] = Counter()
-        for s, i in scored:
-            if s <= 0 or len(results) == k:
-                break
-            chunk = self.chunks[i]
-            if per_report[chunk.report_id] >= max_per_report:
-                continue
-            per_report[chunk.report_id] += 1
-            results.append((chunk, s))
-        return results
+
+class HybridIndex:
+    """Reciprocal rank fusion (RRF) of several rankings over the same chunks.
+
+    BM25 scores and cosine similarities are on different scales, so RRF ignores
+    them and adds 1 / (60 + position): a chunk near the top of both lists wins.
+    """
+
+    def __init__(self, rankers: list[Ranker], depth: int = 100) -> None:
+        self.rankers = rankers
+        self.chunks = rankers[0].chunks
+        self.depth = depth  # chunks taken from each ranking before merging
+
+    def search(
+        self, query: str, k: int = 12, max_per_report: int = 3
+    ) -> list[tuple[Chunk, float]]:
+        fused: dict[int, float] = {}
+        for ranker in self.rankers:
+            top = ranker.rank(query)[: self.depth]
+            for position, (i, _) in enumerate(top, start=1):
+                fused[i] = fused.get(i, 0.0) + 1 / (RRF_K + position)
+        ranking = sorted(fused.items(), key=lambda item: (-item[1], item[0]))
+        return cap_per_report(self.chunks, ranking, k, max_per_report)

@@ -133,11 +133,11 @@ def summarize(results: list[Result]) -> dict[str, dict[str, float]]:
     return summary
 
 
-def to_markdown(results: list[Result], k: int) -> str:
+def to_markdown(results: list[Result], k: int, retriever: str = "bm25") -> str:
     """A report a person can read: the scores, then every miss."""
     summary = summarize(results)
     lines = [
-        f"# Retrieval eval (top {k})",
+        f"# Retrieval eval: {retriever} (top {k})",
         "",
         "| Group | n | Report hit | Page hit | Cause hit | Cause MRR |",
         "|---|---|---|---|---|---|",
@@ -149,17 +149,31 @@ def to_markdown(results: list[Result], k: int) -> str:
             f"| {name} | {s['n']} | {s['report_hit']:.0%} | {s['page_hit']:.0%} "
             f"| {s['cause_hit']:.0%} | {s['cause_mrr']:.2f} |"
         )
-    lines += ["", "## Per question", ""]
-    lines.append(
-        "| id | question | written | report | page | cause | top 3 retrieved |"
-    )
-    lines.append("|---|---|---|---|---|---|---|")
+    lines += [
+        "",
+        "## Per question",
+        "",
+        f"Yes/no compares all {k} retrieved pages with the labels, not only the top 3.",
+        "Cause rank is the position of the first cause page.",
+        "",
+        (
+            "| id | question | written | report | page | cause | cause rank "
+            "| expected cause pages (labels) | top 3 retrieved |"
+        ),
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
     mark = {True: "yes", False: "**no**"}
     for r in results:
         top = ", ".join(f"{rid} p{page}" for rid, page in r.retrieved[:3]) or "nothing"
+        labels = "; ".join(
+            f"{e.report_id} {', '.join(map(str, sorted(e.cause_pages)))}"
+            for e in r.question.expected
+        )
+        rank = round(1 / r.cause_reciprocal_rank) if r.cause_hit else "-"
         lines.append(
             f"| {r.question.qid} | {r.question.description} "
             f"| {r.question.written} | {mark[r.report_hit]} "
-            f"| {mark[r.page_hit]} | {mark[r.cause_hit]} | {top} |"
+            f"| {mark[r.page_hit]} | {mark[r.cause_hit]} | {rank} "
+            f"| {labels} | {top} |"
         )
     return "\n".join(lines) + "\n"
